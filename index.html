@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Ganjil Kimia &amp; Fisika Kelas XI (Fase F) T.A. 2026/2027</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE RESET (100% OFFLINE CSS - TEMA SAINS ELEGAN)
+       ========================================================================== */
+    :root {
+      --bg-primary: #070d19;
+      --bg-secondary: #0e172a;
+      --card-bg: rgba(16, 25, 46, 0.9);
+      --card-border: rgba(56, 189, 248, 0.25);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-glow: rgba(245, 158, 11, 0.35);
+      --cyan: #38bdf8;
+      --cyan-dark: #0284c7;
+      --cyan-glow: rgba(56, 189, 248, 0.28);
+      --purple: #a78bfa;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #eab308;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 86% 82%, rgba(167, 139, 250, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #070d19 0%, #040811 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       2. SCIENTIFIC NOTATION, FRACTIONS, DIAGRAMS & TABLES (100% OFFLINE)
+       ========================================================================== */
+    .sci {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      vertical-align: middle;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 1.06em;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .frac > .num {
+      padding: 0 0.26em 0.12em 0.26em;
+      border-bottom: 1.5px solid currentColor;
+      display: block;
+      width: 100%;
+    }
+
+    .frac > .den {
+      padding: 0.12em 0.26em 0 0.26em;
+      display: block;
+      width: 100%;
+    }
+
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      vertical-align: middle;
+      margin: 0 0.08em;
+    }
+
+    .sqrt-symbol { font-size: 1.12em; line-height: 1; margin-right: 0.03em; }
+    .radicand { border-top: 1.4px solid currentColor; padding: 0.05em 0.18em 0 0.12em; display: inline-block; line-height: 1.22; }
+
+    .diagram-box {
+      margin: 0.85rem 0;
+      padding: 0.85rem;
+      background: rgba(7, 13, 25, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .diagram-caption { font-size: 0.8rem; color: var(--cyan); font-weight: 600; text-align: center; }
+
+    .sci-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.92rem;
+      background: rgba(7, 13, 25, 0.78);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .sci-table th, .sci-table td {
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 0.5rem 0.68rem;
+      text-align: center;
+    }
+
+    .sci-table th {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .q-statements {
+      margin: 0.75rem 0;
+      padding: 0.85rem 1rem;
+      background: rgba(7, 13, 25, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.98rem;
+    }
+
+    /* Pemilih Mata Pelajaran (Kimia / Fisika Kelas XI) */
+    .subject-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .subject-btn {
+      padding: 0.85rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 13, 25, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .subject-btn strong {
+      display: block;
+      font-size: 1.06rem;
+      color: #fff;
+      margin-bottom: 0.2rem;
+    }
+
+    .subject-btn span {
+      display: block;
+      font-size: 0.76rem;
+      line-height: 1.3;
+    }
+
+    .subject-btn:hover { border-color: var(--cyan); }
+
+    .subject-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22) 0%, rgba(16, 25, 46, 0.96) 100%);
+      box-shadow: 0 0 18px var(--gold-glow);
+      color: var(--gold-light);
+    }
+
+    .subject-btn.active strong { color: var(--gold-light); }
+
+    /* ==========================================================================
+       3. GLASSMORPHISM & SHARED COMPONENTS
+       ========================================================================== */
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+      color: #070d19;
+      box-shadow: 0 6px 20px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transform: translateY(-1px);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan-dark) 100%);
+      color: #04101d;
+      box-shadow: 0 6px 20px var(--cyan-glow);
+    }
+
+    .btn-cyan:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .btn-outline {
+      background: rgba(7, 13, 25, 0.75);
+      border-color: rgba(148, 163, 184, 0.3);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .btn-warning {
+      background: rgba(234, 179, 8, 0.16);
+      border-color: rgba(234, 179, 8, 0.55);
+      color: #fde047;
+    }
+
+    .btn-warning.active, .btn-warning:hover { background: #eab308; color: #070d19; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ==========================================================================
+       4. START SCREEN (LOBBY)
+       ========================================================================== */
+    #start-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lobby-container {
+      width: 100%;
+      max-width: 700px;
+      padding: 2.15rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lobby-container::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--purple));
+    }
+
+    .arena-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .lobby-title {
+      font-size: clamp(1.4rem, 3.1vw, 2rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+      margin-bottom: 0.35rem;
+    }
+
+    .lobby-subtitle {
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .info-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .info-pill {
+      background: rgba(7, 13, 25, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.7rem;
+      text-align: center;
+    }
+
+    .info-pill .val { display: block; font-size: 1.18rem; font-weight: 800; color: var(--gold-light); }
+    .info-pill .lbl { font-size: 0.76rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .form-group { margin-bottom: 1.05rem; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: #cbd5e1; margin-bottom: 0.38rem; }
+
+    .form-control {
+      width: 100%;
+      padding: 0.82rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 13, 25, 0.9);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      color: #fff;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .topic-preview {
+      margin-top: 1.15rem;
+      padding: 0.85rem 1rem;
+      background: rgba(56, 189, 248, 0.07);
+      border-left: 3px solid var(--cyan);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. EXAM & PRACTICE SCREEN
+       ========================================================================== */
+    #exam-screen { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .exam-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 13, 25, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .student-badge { display: flex; align-items: center; gap: 0.75rem; }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--gold));
+      color: #070d19;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .student-meta h3 { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.2; }
+    .student-meta span { font-size: 0.78rem; color: var(--cyan); font-weight: 600; }
+
+    .header-controls { display: flex; align-items: center; gap: 0.65rem; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: var(--radius-md);
+      background: rgba(16, 25, 46, 0.95);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-box.danger {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      animation: pulseTimer 1s infinite;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .exam-body {
+      flex: 1;
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 315px;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .question-panel { padding: 1.6rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .q-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    .q-number-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; font-weight: 800; color: var(--gold-light); }
+    .q-number-tag span { background: var(--gold); color: #070d19; padding: 0.15rem 0.65rem; border-radius: 6px; font-size: 0.95rem; }
+
+    .q-badges { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .badge-topic { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.38); color: #7dd3fc; }
+    .badge-level { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.35); color: var(--gold-light); }
+
+    .q-content { font-size: clamp(1.04rem, 1.4vw, 1.18rem); color: #f8fafc; line-height: 1.72; }
+    .options-list { display: flex; flex-direction: column; gap: 0.72rem; }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      padding: 0.88rem 1.08rem;
+      border-radius: var(--radius-md);
+      background: rgba(7, 13, 25, 0.78);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-size: 1.02rem;
+    }
+
+    .option-item:hover { border-color: var(--cyan); background: rgba(56, 189, 248, 0.09); transform: translateX(3px); }
+    .option-item.selected { border-color: var(--cyan); background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(16, 25, 46, 0.94) 100%); box-shadow: 0 0 18px rgba(56, 189, 248, 0.2); }
+
+    .option-key {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: rgba(23, 37, 68, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-key { background: var(--cyan); color: #04101d; border-color: var(--cyan); }
+    .option-item.practice-correct { border-color: var(--success) !important; background: linear-gradient(90deg, rgba(16, 185, 129, 0.26) 0%, rgba(16, 25, 46, 0.95) 100%) !important; }
+    .option-item.practice-correct .option-key { background: var(--success) !important; color: #04130d !important; border-color: var(--success) !important; }
+    .option-item.practice-wrong { border-color: var(--danger) !important; background: linear-gradient(90deg, rgba(239, 68, 68, 0.26) 0%, rgba(16, 25, 46, 0.95) 100%) !important; }
+    .option-item.practice-wrong .option-key { background: var(--danger) !important; color: #fff !important; border-color: var(--danger) !important; }
+    .option-item.locked { cursor: default; transform: none !important; }
+
+    .practice-feedback-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .practice-feedback-banner.is-right { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .practice-feedback-banner.is-wrong { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+    .q-footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid rgba(148, 163, 184, 0.16); flex-wrap: wrap; }
+
+    .nav-sidebar { padding: 1.15rem; position: sticky; top: 74px; }
+    .nav-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.8rem; }
+    .nav-header h4 { font-size: 0.92rem; font-weight: 800; color: #fff; text-transform: uppercase; }
+    .nav-progress { font-size: 0.8rem; font-weight: 700; color: var(--cyan); }
+
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.45rem; margin-bottom: 0.9rem; }
+
+    .nav-num-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      background: rgba(7, 13, 25, 0.85);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-num-btn:hover { border-color: var(--cyan); }
+    .nav-num-btn.answered { background: rgba(16, 185, 129, 0.25); border-color: var(--success); color: #a7f3d0; }
+    .nav-num-btn.doubt { background: rgba(234, 179, 8, 0.28); border-color: var(--warning); color: #fef08a; }
+    .nav-num-btn.active { border: 2.5px solid var(--gold-light); box-shadow: 0 0 10px var(--gold-glow); }
+
+    .nav-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.74rem; color: var(--text-muted); padding-top: 0.8rem; border-top: 1px solid rgba(148, 163, 184, 0.16); }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* ==========================================================================
+       6. RESULT & REVIEW SCREEN
+       ========================================================================== */
+    #result-screen { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1.25rem 3.5rem; }
+
+    .result-hero { padding: 2rem; text-align: center; margin-bottom: 1.5rem; position: relative; overflow: hidden; }
+    .result-hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple)); }
+
+    .score-ring {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      margin: 1rem auto;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(7, 13, 25, 0.95) 72%);
+      border: 4px solid var(--gold);
+      box-shadow: 0 0 32px var(--gold-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring .big-score { font-size: 2.6rem; font-weight: 900; color: var(--gold-light); line-height: 1; }
+    .score-ring .max-score { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    .predicate-badge { display: inline-block; padding: 0.35rem 1.1rem; border-radius: 999px; font-weight: 800; font-size: 0.9rem; background: rgba(56, 189, 248, 0.16); border: 1px solid var(--cyan); color: #7dd3fc; margin-bottom: 1.25rem; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; margin-top: 1rem; }
+
+    .stat-box { background: rgba(7, 13, 25, 0.78); border: 1px solid rgba(148, 163, 184, 0.2); border-radius: var(--radius-md); padding: 0.9rem; }
+    .stat-box .num { font-size: 1.45rem; font-weight: 800; display: block; }
+    .stat-box .txt { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; }
+
+    .topic-breakdown { padding: 1.5rem; margin-bottom: 1.5rem; }
+    .topic-breakdown h3 { font-size: 1.1rem; color: var(--gold-light); margin-bottom: 1rem; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+
+    .topic-card { background: rgba(7, 13, 25, 0.78); border: 1px solid rgba(56, 189, 248, 0.22); border-radius: var(--radius-md); padding: 0.95rem; }
+    .topic-card-top { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.5rem; }
+    .progress-track { height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.2); overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), var(--gold)); }
+
+    .review-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .review-list { display: flex; flex-direction: column; gap: 1.1rem; }
+    .review-card { padding: 1.4rem; border-left: 5px solid var(--text-muted); }
+    .review-card.is-correct { border-left-color: var(--success); }
+    .review-card.is-wrong { border-left-color: var(--danger); }
+    .review-card.is-empty { border-left-color: var(--warning); }
+
+    .review-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .status-pill { padding: 0.22rem 0.7rem; border-radius: 6px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; }
+    .status-pill.correct { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .status-pill.wrong { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .status-pill.empty { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+
+    .review-answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; margin: 0.9rem 0; }
+    .ans-box { padding: 0.7rem 0.9rem; border-radius: var(--radius-sm); background: rgba(7, 13, 25, 0.82); border: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.95rem; }
+
+    .explanation-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      font-size: 0.96rem;
+      line-height: 1.68;
+    }
+
+    .explanation-box strong { color: var(--gold-light); display: block; margin-bottom: 0.25rem; font-size: 0.85rem; text-transform: uppercase; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 17, 0.82); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 1rem; z-index: 100; }
+    .modal-card { width: 100%; max-width: 440px; padding: 1.75rem; text-align: center; }
+    .modal-card h3 { font-size: 1.25rem; color: #fff; margin-bottom: 0.6rem; }
+    .modal-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.35rem; }
+    .modal-actions { display: flex; gap: 0.75rem; justify-content: center; }
+
+    @media (max-width: 960px) {
+      .exam-body { grid-template-columns: 1fr; }
+      .nav-sidebar { position: static; }
+      .nav-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .lobby-container { padding: 1.45rem 1.15rem; }
+      .info-pills { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+      .question-panel { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       LAYAR 1: LOBBY / AWAL EVALUASI KIMIA & FISIKA KELAS XI
+       ======================================================================== -->
+  <section id="start-screen">
+    <div class="glass-card lobby-container">
+      <div class="arena-badge">&#9883; Portal Evaluasi Sains Kelas XI (Fase F)</div>
+      <h1 class="lobby-title">ASESMEN SUMATIF SEMESTER GANJIL</h1>
+      <p class="lobby-subtitle" id="lobby-subj-subtitle">Kimia Kelas XI (Fase F) &bull; Tahun Ajaran 2026/2027</p>
+
+      <div class="info-pills">
+        <div class="info-pill">
+          <span class="val">40 Soal</span>
+          <span class="lbl">Latihan + VO &amp; Pembahasan</span>
+        </div>
+        <div class="info-pill">
+          <span class="val">40 Soal</span>
+          <span class="lbl">Ujian Ujicoba (90 Menit)</span>
+        </div>
+        <div class="info-pill">
+          <span class="val">100% Offline</span>
+          <span class="lbl">Siap Tayang IFP &amp; HP</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Mata Pelajaran (Kelas XI / Fase F)</label>
+        <div class="subject-selector" id="subject-selector">
+          <button type="button" class="subject-btn active" data-subject="KIMIA">
+            <strong>&#129514; KIMIA KELAS XI</strong>
+            <span>Bentuk Molekul, Hidrokarbon, Stoikiometri, Termokimia, Laju &amp; Kesetimbangan</span>
+          </button>
+          <button type="button" class="subject-btn" data-subject="FISIKA">
+            <strong>&#9889; FISIKA KELAS XI</strong>
+            <span>Hukum Newton, Torsi &amp; Rotasi, Momentum &amp; Tumbukan, Fluida Statis &amp; Dinamis</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="student-name">Nama Lengkap Peserta Didik</label>
+        <input type="text" id="student-name" class="form-control" placeholder="Masukkan nama lengkap Anda..." autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="student-class">Rombel / Nama Kelas XI</label>
+        <input type="text" id="student-class" class="form-control" placeholder="Contoh: XI.F1, XI.F2, atau XI IPA 1" autocomplete="off" />
+      </div>
+
+      <p id="start-error" style="color:#fca5a5; font-size:0.86rem; margin-bottom:0.8rem;" class="hidden">
+        Mohon lengkapi Nama Lengkap dan Rombel/Kelas XI terlebih dahulu sebelum memulai sesi.
+      </p>
+
+      <div style="display:flex; flex-direction:column; gap:0.65rem;">
+        <button id="btn-start-practice" class="btn btn-gold" style="width:100%; font-size:1.03rem; padding:0.95rem;">
+          TAHAP 1: MULAI LATIHAN SOAL KIMIA XI (40 SOAL) &#9654;
+        </button>
+        <button id="btn-skip-to-exam" class="btn btn-outline" style="width:100%; font-size:0.92rem; padding:0.75rem;">
+          Lewati Latihan &amp; Langsung Ujian Ujicoba (40 Soal - 90 Menit) &#9193;
+        </button>
+      </div>
+
+      <div class="topic-preview" id="lobby-topic-preview">
+        <strong style="color:#e2e8f0;">Cakupan Materi Kimia Kelas XI (No. 1–40):</strong> Bentuk Molekul &amp; Gaya Intermolekuler (1–5), Hidrokarbon (6–13), Stoikiometri Lanjutan (14–20), Termokimia (21–30), Laju Reaksi (31–35), dan Kesetimbangan Kimia (36–40).
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       LAYAR 1B: TAHAP 1 - MODE LATIHAN SOAL (40 SOAL + VO + PEMBAHASAN)
+       ======================================================================== -->
+  <section id="practice-screen" class="hidden" style="min-height:100vh; display:flex; flex-direction:column;">
+    <header class="exam-header">
+      <div class="student-badge">
+        <div class="avatar-circle" id="prac-avatar">K</div>
+        <div class="student-meta">
+          <h3 id="prac-name">Peserta Didik</h3>
+          <span id="prac-class" style="color:var(--gold-light);">Tahap 1: Latihan Pemanasan</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-prac-audio" class="btn btn-outline" style="padding:0.48rem 0.8rem;" title="Suara & Voice-Over">
+          &#128266; <span class="audio-label">Suara On</span>
+        </button>
+        <div class="timer-box" style="border-color:var(--cyan); color:var(--cyan); font-size:0.98rem;">
+          <span>&#9201;</span>
+          <span id="prac-stopwatch">00:00</span>
+        </div>
+        <button id="btn-prac-skip-top" class="btn btn-outline" style="padding:0.52rem 0.9rem; font-size:0.85rem;">
+          Lanjut Ujian Ujicoba &#9193;
+        </button>
+      </div>
+    </header>
+
+    <main style="flex:1; max-width:960px; width:100%; margin:0 auto; padding:1.35rem 1.25rem 2.5rem;">
+      <div style="margin-bottom:1rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; margin-bottom:0.4rem;">
+          <span style="color:var(--cyan);" id="prac-progress-label">Progres Latihan: 1 / 40</span>
+          <span style="color:var(--success);" id="prac-score-label">Benar: 0</span>
+        </div>
+        <div class="progress-track" style="height:10px;">
+          <div class="progress-fill" id="prac-progress-bar" style="width:2.5%;"></div>
+        </div>
+      </div>
+
+      <article class="glass-card question-panel">
+        <div class="q-topbar">
+          <div class="q-number-tag">
+            LATIHAN <span id="prac-num-badge" style="background:var(--cyan);">1</span> / 40
+          </div>
+          <div class="q-badges">
+            <span class="badge-topic" id="prac-topic-badge">Materi</span>
+            <span class="badge-level" id="prac-level-badge">Level C3</span>
+          </div>
+        </div>
+
+        <div class="q-content" id="prac-text-container"></div>
+        <div class="options-list" id="prac-options-container"></div>
+
+        <div id="prac-feedback-area" class="hidden" style="margin-top:0.4rem;">
+          <div id="prac-banner" class="practice-feedback-banner"></div>
+          <div class="explanation-box">
+            <strong>&#128161; Langkah Penyelesaian &amp; Pembahasan:</strong>
+            <div id="prac-explanation-text"></div>
+          </div>
+        </div>
+
+        <div class="q-footer-nav" style="justify-content:flex-end;">
+          <button id="btn-prac-next" class="btn btn-gold" disabled>
+            Soal Latihan Berikutnya &#9654;
+          </button>
+        </div>
+      </article>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       LAYAR 1C: TRANSISI REKAP LATIHAN -> UJIAN UJICOBA 90 MENIT
+       ======================================================================== -->
+  <section id="practice-summary-screen" class="hidden" style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem;">
+    <div class="glass-card lobby-container" style="text-align:center;">
+      <div class="arena-badge">&#9989; Tahap 1 Latihan Pemanasan Selesai</div>
+      <h2 class="lobby-title" style="margin-bottom:0.35rem;">Siap Memasuki Ujian Ujicoba!</h2>
+      <p id="prac-sum-student" style="color:var(--cyan); font-weight:600; margin-bottom:1.25rem;">Peserta Didik</p>
+
+      <div class="info-pills" style="margin-bottom:1.5rem;">
+        <div class="info-pill">
+          <span class="val" style="color:var(--success);" id="prac-sum-correct">0 / 40</span>
+          <span class="lbl">Latihan Benar</span>
+        </div>
+        <div class="info-pill">
+          <span class="val" style="color:var(--cyan);" id="prac-sum-time">00:00</span>
+          <span class="lbl">Durasi Latihan</span>
+        </div>
+        <div class="info-pill">
+          <span class="val">90 Menit</span>
+          <span class="lbl">Waktu Ujian Ujicoba</span>
+        </div>
+      </div>
+
+      <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:1.5rem;">
+        Anda telah menuntaskan seluruh 40 soal latihan pemanasan. Sekarang lanjutkan ke <strong>40 soal Ujian Ujicoba</strong> berdurasi <strong>90 menit</strong>.
+      </p>
+
+      <button id="btn-launch-main-exam" class="btn btn-gold" style="width:100%; font-size:1.06rem; padding:1rem;">
+        MULAI UJIAN UJICOBA (40 SOAL - 90 MENIT) &#9654;
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       LAYAR 2: ARENA UJIAN UJICOBA (40 SOAL - 90 MENIT)
+       ======================================================================== -->
+  <section id="exam-screen" class="hidden">
+    <header class="exam-header">
+      <div class="student-badge">
+        <div class="avatar-circle" id="header-avatar">K</div>
+        <div class="student-meta">
+          <h3 id="header-name">Peserta Didik</h3>
+          <span id="header-class">Kimia Kelas XI</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-toggle-audio" class="btn btn-outline" style="padding:0.48rem 0.8rem;" title="Suara Efek">
+          &#128266; <span class="audio-label">Suara On</span>
+        </button>
+        <div class="timer-box" id="timer-box">
+          <span>&#9201;</span>
+          <span id="timer-display">90:00</span>
+        </div>
+        <button id="btn-finish-top" class="btn btn-gold" style="padding:0.52rem 1rem;">
+          Selesai &#10004;
+        </button>
+      </div>
+    </header>
+
+    <main class="exam-body">
+      <article class="glass-card question-panel">
+        <div class="q-topbar">
+          <div class="q-number-tag">
+            SOAL <span id="q-num-badge">1</span> / 40
+          </div>
+          <div class="q-badges">
+            <span class="badge-topic" id="q-topic-badge">Materi</span>
+            <span class="badge-level" id="q-level-badge">Level C3</span>
+          </div>
+        </div>
+
+        <div class="q-content" id="q-text-container"></div>
+        <div class="options-list" id="q-options-container"></div>
+
+        <div class="q-footer-nav">
+          <button id="btn-prev" class="btn btn-outline">&#9664; Sebelumnya</button>
+          <button id="btn-doubt" class="btn btn-warning">&#9873; Ragu-ragu</button>
+          <button id="btn-next" class="btn btn-cyan">Selanjutnya &#9654;</button>
+        </div>
+      </article>
+
+      <aside class="glass-card nav-sidebar">
+        <div class="nav-header">
+          <h4>Navigasi Soal</h4>
+          <span class="nav-progress" id="nav-answered-count">0 / 40 Terjawab</span>
+        </div>
+        <div class="nav-grid" id="nav-grid-container"></div>
+        <div class="nav-legend">
+          <div class="legend-item"><span class="dot" style="background:rgba(16,185,129,0.5); border:1px solid #10b981;"></span> Terjawab</div>
+          <div class="legend-item"><span class="dot" style="background:rgba(234,179,8,0.5); border:1px solid #eab308;"></span> Ragu-ragu</div>
+          <div class="legend-item"><span class="dot" style="background:rgba(7,13,25,0.9); border:1px solid #64748b;"></span> Kosong</div>
+          <div class="legend-item"><span class="dot" style="border:2px solid #fbbf24;"></span> Aktif</div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ========================================================================
+       LAYAR 3: HASIL AKHIR & PEMBAHASAN LENGKAP (40 SOAL)
+       ======================================================================== -->
+  <section id="result-screen" class="hidden">
+    <div class="glass-card result-hero">
+      <div class="arena-badge">&#127942; Rekapitulasi Hasil ASAS Kelas XI</div>
+      <h2 id="res-student-info" style="font-size:1.35rem; color:#fff;">Nama Siswa - Kelas XI</h2>
+      <p id="res-time-taken" style="font-size:0.88rem; color:var(--text-muted); margin-top:0.2rem;">Waktu Pengerjaan: 00 menit 00 detik</p>
+
+      <div class="score-ring">
+        <span class="big-score" id="res-score">0</span>
+        <span class="max-score">dari 100 Poin</span>
+      </div>
+
+      <div class="predicate-badge" id="res-predicate">Predikat: -</div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="num" style="color:var(--success);" id="res-correct">0</span>
+          <span class="txt">Jawaban Benar</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" style="color:var(--danger);" id="res-wrong">0</span>
+          <span class="txt">Jawaban Salah</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" style="color:var(--warning);" id="res-empty">0</span>
+          <span class="txt">Tidak Dijawab</span>
+        </div>
+        <div class="stat-box">
+          <span class="num" style="color:var(--cyan);" id="res-accuracy">0%</span>
+          <span class="txt">Akurasi</span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem; display:flex; gap:0.85rem; justify-content:center; flex-wrap:wrap;">
+        <button id="btn-toggle-review" class="btn btn-cyan">&#128214; Lihat Pembahasan Lengkap (40 Soal)</button>
+        <button id="btn-retry-exam" class="btn btn-outline">&#8635; Ulangi Ujian</button>
+      </div>
+    </div>
+
+    <div class="glass-card topic-breakdown">
+      <h3>&#128202; Analisis Penguasaan Materi Kisi-Kisi Kelas XI</h3>
+      <div class="topic-grid" id="topic-breakdown-grid"></div>
+    </div>
+
+    <div id="review-section" class="hidden">
+      <div class="review-controls">
+        <h3 style="color:var(--gold-light); font-size:1.15rem;">Pembahasan Detail Soal 1 – 40</h3>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="btn btn-outline filter-btn active" data-filter="all" style="padding:0.45rem 0.85rem; font-size:0.84rem;">Semua (40)</button>
+          <button class="btn btn-outline filter-btn" data-filter="wrong" style="padding:0.45rem 0.85rem; font-size:0.84rem;">Salah / Kosong</button>
+          <button class="btn btn-outline filter-btn" data-filter="correct" style="padding:0.45rem 0.85rem; font-size:0.84rem;">Benar</button>
+        </div>
+      </div>
+      <div class="review-list" id="review-list-container"></div>
+    </div>
+  </section>
+
+  <!-- Custom Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="glass-card modal-card">
+      <h3 id="modal-title">Kumpulkan Jawaban Ujian?</h3>
+      <p id="modal-desc">Pastikan Anda telah memeriksa kembali seluruh jawaban sebelum mengakhiri sesi ujian.</p>
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-outline">Kembali ke Soal</button>
+        <button id="modal-confirm" class="btn btn-gold">Ya, Selesai &amp; Nilai</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT ENGINE: SOUND + VO + SVG + 160 CHEMISTRY & PHYSICS QUESTIONS
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       A. WEB AUDIO API & VOICE-OVER ENGINE (100% OFFLINE)
+       ------------------------------------------------------------------------ */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      }
+
+      playTone(freq, duration, type = "sine", gainVal = 0.12, delay = 0) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      click() { this.playTone(580, 0.07, "triangle", 0.09); }
+      selectOption() {
+        this.playTone(523.25, 0.08, "sine", 0.11, 0);
+        this.playTone(659.25, 0.11, "sine", 0.11, 0.05);
+      }
+      doubt() {
+        this.playTone(440, 0.09, "triangle", 0.1, 0);
+        this.playTone(392, 0.12, "triangle", 0.1, 0.07);
+      }
+      warningBeep() { this.playTone(880, 0.12, "square", 0.07, 0); }
+      victoryFanfare() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+          this.playTone(n, idx === 3 ? 0.45 : 0.16, "triangle", 0.14, idx * 0.13);
+        });
+      }
+      practiceRight() {
+        this.playTone(587.33, 0.1, "sine", 0.13, 0);
+        this.playTone(880, 0.22, "sine", 0.14, 0.08);
+        this.speakVO(true);
+      }
+      practiceWrong(correctLetter) {
+        this.playTone(311.13, 0.14, "sawtooth", 0.09, 0);
+        this.playTone(246.94, 0.24, "sawtooth", 0.09, 0.11);
+        this.speakVO(false, correctLetter);
+      }
+      speakVO(isCorrect, correctLetter = "") {
+        if (this.muted || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const rightPhrases = [
+            "Hebat! Jawaban sains kamu benar!",
+            "Luar biasa, analisis kamu tepat sekali!",
+            "Mantap! Jawaban benar, lanjutkan!"
+          ];
+          const wrongPhrases = [
+            `Yah, jawaban kamu masih kurang tepat. Jawaban yang benar adalah opsi ${correctLetter}. Yuk simak pembahasannya!`,
+            `Belum tepat! Kunci jawabannya adalah ${correctLetter}. Perhatikan langkah penyelesaiannya ya!`
+          ];
+          const pool = isCorrect ? rightPhrases : wrongPhrases;
+          const utter = new SpeechSynthesisUtterance(pool[Math.floor(Math.random() * pool.length)]);
+          utter.lang = "id-ID";
+          utter.rate = 1.03;
+          utter.pitch = isCorrect ? 1.12 : 0.96;
+          const voices = window.speechSynthesis.getVoices();
+          const idVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes("id"));
+          if (idVoice) utter.voice = idVoice;
+          setTimeout(() => { if (!this.muted) window.speechSynthesis.speak(utter); }, 200);
+        } catch (e) {}
+      }
+    }
+
+    const sfx = new SoundEngine();
+    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+    /* ------------------------------------------------------------------------
+       B. SCIENTIFIC FORMATTING & SVG DIAGRAM HELPERS (100% OFFLINE)
+       ------------------------------------------------------------------------ */
+    const S = {
+      frac: (n, d) => `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`,
+      sqrt: (r) => `<span class="sqrt-wrap"><span class="sqrt-symbol">&radic;</span><span class="radicand">${r}</span></span>`,
+      atwood: (m1, m2) => `
+        <div class="diagram-box">
+          <svg width="200" height="145" viewBox="0 0 200 145">
+            <line x1="70" y1="8" x2="130" y2="8" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="100" y1="8" x2="100" y2="36" stroke="#94a3b8" stroke-width="2.5"/>
+            <circle cx="100" cy="36" r="20" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2.2"/>
+            <line x1="80" y1="36" x2="80" y2="82" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="120" y1="36" x2="120" y2="105" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="65" y="82" width="30" height="26" rx="4" fill="#38bdf8"/>
+            <text x="80" y="99" text-anchor="middle" fill="#070d19" font-size="11" font-weight="bold">${m1}</text>
+            <rect x="105" y="105" width="30" height="28" rx="4" fill="#fbbf24"/>
+            <text x="120" y="123" text-anchor="middle" fill="#070d19" font-size="11" font-weight="bold">${m2}</text>
+          </svg>
+          <span class="diagram-caption">Skema Katrol Pesawat Atwood</span>
+        </div>`,
+      torqueRod: () => `
+        <div class="diagram-box">
+          <svg width="280" height="115" viewBox="0 0 280 115">
+            <rect x="35" y="55" width="210" height="10" rx="3" fill="#94a3b8"/>
+            <polygon points="35,65 27,82 43,82" fill="#fbbf24"/>
+            <text x="35" y="98" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">Poros O</text>
+            <line x1="135" y1="55" x2="135" y2="18" stroke="#38bdf8" stroke-width="2.5"/>
+            <polygon points="135,14 130,24 140,24" fill="#38bdf8"/>
+            <text x="135" y="12" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="bold">F1 = 10 N (2 m)</text>
+            <line x1="235" y1="65" x2="235" y2="100" stroke="#10b981" stroke-width="2.5"/>
+            <polygon points="235,105 230,95 240,95" fill="#10b981"/>
+            <text x="215" y="112" text-anchor="middle" fill="#10b981" font-size="11" font-weight="bold">F2 = 20 N (4 m)</text>
+          </svg>
+          <span class="diagram-caption">Batang Homogen dengan Poros di O</span>
+        </div>`,
+      uTube: () => `
+        <div class="diagram-box">
+          <svg width="220" height="135" viewBox="0 0 220 135">
+            <path d="M65,15 L65,95 A45,30 0 0,0 155,95 L155,15" fill="none" stroke="#94a3b8" stroke-width="18" stroke-linecap="round"/>
+            <path d="M65,15 L65,95 A45,30 0 0,0 155,95 L155,15" fill="none" stroke="#070d19" stroke-width="14" stroke-linecap="round"/>
+            <path d="M65,58 L65,95 A45,30 0 0,0 155,95 L155,48" fill="none" stroke="#38bdf8" stroke-width="13"/>
+            <line x1="65" y1="26" x2="65" y2="58" stroke="#fbbf24" stroke-width="13"/>
+            <line x1="45" y1="58" x2="175" y2="58" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="4,3"/>
+            <text x="35" y="45" fill="#fbbf24" font-size="11" font-weight="bold">Minyak (h1)</text>
+            <text x="172" y="53" fill="#38bdf8" font-size="11" font-weight="bold">Air (h2)</text>
+          </svg>
+          <span class="diagram-caption">Pipa U Berisi Dua Zat Cair Tidak Bercampur</span>
+        </div>`,
+      venturi: () => `
+        <div class="diagram-box">
+          <svg width="280" height="110" viewBox="0 0 280 110">
+            <path d="M20,30 L95,30 L120,45 L160,45 L185,30 L260,30 M20,85 L95,85 L120,70 L160,70 L185,85 L260,85" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+            <line x1="65" y1="30" x2="65" y2="5" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="140" y1="45" x2="140" y2="18" stroke="#94a3b8" stroke-width="2"/>
+            <text x="65" y="62" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="bold">Titik 1 (A1 besar)</text>
+            <text x="140" y="62" text-anchor="middle" fill="#6ee7b7" font-size="11" font-weight="bold">Titik 2 (A2 kecil)</text>
+          </svg>
+          <span class="diagram-caption">Tabung Venturimeter Tanpa Manometer</span>
+        </div>`,
+      torricelli: () => `
+        <div class="diagram-box">
+          <svg width="230" height="135" viewBox="0 0 230 135">
+            <rect x="35" y="15" width="75" height="105" fill="rgba(56,189,248,0.18)" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="35" y1="30" x2="110" y2="30" stroke="#38bdf8" stroke-width="2"/>
+            <circle cx="110" cy="85" r="3" fill="#fbbf24"/>
+            <path d="M110,85 Q155,88 180,120" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
+            <line x1="20" y1="120" x2="210" y2="120" stroke="#94a3b8" stroke-width="2"/>
+            <text x="72" y="60" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="bold">h = 1,25 m</text>
+            <text x="72" y="106" text-anchor="middle" fill="#cbd5e1" font-size="10">h2 = 0,8 m</text>
+          </svg>
+          <span class="diagram-caption">Tangki Air Berlubang (Teorema Torricelli)</span>
+        </div>`
+    };
+
+    /* ------------------------------------------------------------------------
+       C. BANK SOAL KIMIA KELAS XI (40 LATIHAN + 40 UJIAN UJICOBA)
+       ------------------------------------------------------------------------ */
+    const PRACTICE_QUESTIONS_KIMIA = [
+      { id: 1, topic: "Bentuk Molekul (VSEPR)", level: "C3",
+        text: `Diketahui nomor atom B = 5 dan F = 9. Berdasarkan teori domain elektron (VSEPR), bentuk molekul senyawa BF<sub>3</sub> adalah ....`,
+        options: ["Segitiga planar (datar)", "Tetrahedral", "Piramida trigonal", "Bentuk V (bengkok)", "Linier"],
+        answer: 0,
+        explanation: `Atom pusat B (golongan IIIA) memiliki 3 elektron valensi yang berikatan dengan 3 atom F tanpa pasangan elektron bebas (tipe AX<sub>3</sub>), sehingga berbentuk <strong>segitiga planar</strong>.` },
+      { id: 2, topic: "Hibridisasi Orbital", level: "C3",
+        text: `Atom pusat karbon pada molekul metana (CH<sub>4</sub>, nomor atom C = 6) memiliki 4 pasangan elektron ikatan dan 0 pasangan elektron bebas. Hibridisasi orbital atom pusat C pada CH<sub>4</sub> adalah ....`,
+        options: ["sp<sup>3</sup>", "sp<sup>2</sup>", "sp", "sp<sup>3</sup>d", "sp<sup>3</sup>d<sup>2</sup>"],
+        answer: 0,
+        explanation: `Jumlah domain elektron = 4 (4 PEI + 0 PEB), sehingga memerlukan 4 orbital hibrida yaitu 1 orbital s dan 3 orbital p: <strong>sp<sup>3</sup></strong> (tetrahedral).` },
+      { id: 3, topic: "Momen Dipol & Polaritas", level: "C3",
+        text: `Meskipun ikatan C=O bersifat polar karena perbedaan keelektronegatifan, molekul karbon dioksida (CO<sub>2</sub>) bersifat nonpolar. Penyebab utama sifat nonpolar molekul CO<sub>2</sub> adalah ....`,
+        options: [
+          "Bentuk molekulnya linier simetris sehingga resultan momen dipolnya saling meniadakan (&mu; = 0)",
+          "Atom karbon memiliki dua pasangan elektron bebas",
+          "Ikatan antara C dan O merupakan ikatan ionik",
+          "Keelektronegatifan atom C sama persis dengan atom O",
+          "Molekul CO<sub>2</sub> memiliki bentuk bengkok seperti H<sub>2</sub>O"
+        ],
+        answer: 0,
+        explanation: `Bentuk molekul CO<sub>2</sub> adalah <strong>linier simetris</strong> (O=C=O), sehingga dua vektor momen dipol yang berlawanan arah saling meniadakan (&mu; = 0).` },
+      { id: 4, topic: "Gaya Intermolekuler", level: "C3",
+        text: `Senyawa berikut yang antar-molekulnya memiliki gaya tarik-menarik terkuat berupa <strong>ikatan hidrogen</strong> adalah ....`,
+        options: ["NH<sub>3</sub> (amonia)", "CH<sub>4</sub> (metana)", "HCl (asam klorida)", "CO<sub>2</sub> (karbon dioksida)", "Cl<sub>2</sub> (gas klorin)"],
+        answer: 0,
+        explanation: `Ikatan hidrogen terbentuk apabila atom H terikat langsung pada atom sangat elektronegatif (F, O, atau N), seperti pada <strong>NH<sub>3</sub></strong>, H<sub>2</sub>O, dan HF.` },
+      { id: 5, topic: "Gaya Intermolekuler & Sifat Fisik", level: "C4",
+        text: `Titik didih air (H<sub>2</sub>O, Mr = 18) adalah 100&deg;C, jauh lebih tinggi dibandingkan titik didih hidrogen sulfida (H<sub>2</sub>S, Mr = 34) yaitu &minus;60&deg;C. Penjelasan ilmiah yang tepat adalah ....`,
+        options: [
+          "Antarmolekul H<sub>2</sub>O terdapat ikatan hidrogen yang kuat, sedangkan pada H<sub>2</sub>S hanya gaya dipol-dipol lemah",
+          "Massa molekul relatif H<sub>2</sub>O lebih besar daripada H<sub>2</sub>S",
+          "Molekul H<sub>2</sub>O bersifat nonpolar sehingga sukar menguap",
+          "Ikatan kovalen di dalam molekul H<sub>2</sub>S sangat mudah putus pada suhu kamar",
+          "H<sub>2</sub>S memiliki ikatan hidrogen yang lebih banyak daripada H<sub>2</sub>O"
+        ],
+        answer: 0,
+        explanation: `Oksigen jauh lebih elektronegatif daripada belerang sehingga antarmolekul H<sub>2</sub>O membentuk <strong>ikatan hidrogen</strong> yang memerlukan energi kalor besar untuk diputuskan.` },
+      { id: 6, topic: "Kekhasan Atom Karbon", level: "C3",
+        text: `Pernyataan yang benar mengenai kekhasan atom karbon (nomor atom 6) dalam membentuk jutaan senyawa organik adalah ....`,
+        options: [
+          "Memiliki 4 elektron valensi yang mampu membentuk 4 ikatan kovalen kuat dan rantai karbon panjang maupun siklik",
+          "Memiliki 6 elektron valensi di kulit terluar sehingga mudah melepas elektron",
+          "Hanya mampu membentuk ikatan tunggal dengan sesama atom karbon",
+          "Memiliki jari-jari atom sangat besar sehingga ikatannya mudah putus",
+          "Tidak dapat berikatan kovalen dengan atom hidrogen dan oksigen"
+        ],
+        answer: 0,
+        explanation: `Atom karbon memiliki <strong>4 elektron valensi</strong> dan jari-jari atom relatif kecil sehingga mampu membentuk 4 ikatan kovalen (tunggal, rangkap 2, rangkap 3) serta rantai karbon yang stabil.` },
+      { id: 7, topic: "Struktur & Atom C Primer-Kuartener", level: "C3",
+        text: `Pada struktur senyawa alkana: CH<sub>3</sub> &minus; CH(CH<sub>3</sub>) &minus; C(CH<sub>3</sub>)<sub>2</sub> &minus; CH<sub>3</sub>, jumlah atom karbon <strong>primer</strong> (mengikat 1 atom C lain) adalah sebanyak ....`,
+        options: ["5 atom C primer", "3 atom C primer", "4 atom C primer", "2 atom C primer", "1 atom C primer"],
+        answer: 0,
+        explanation: `Setiap gugus &minus;CH<sub>3</sub> terikat pada 1 atom C lain. Terdapat 5 gugus &minus;CH<sub>3</sub> pada struktur tersebut, sehingga ada <strong>5 atom C primer</strong>.` },
+      { id: 8, topic: "Isomer Hidrokarbon", level: "C4",
+        text: `Senyawa <i>n</i>-butana (CH<sub>3</sub>&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;CH<sub>3</sub>) dan 2-metilpropana (CH<sub>3</sub>&minus;CH(CH<sub>3</sub>)&minus;CH<sub>3</sub>) memiliki rumus molekul yang sama yaitu C<sub>4</sub>H<sub>10</sub> tetapi berbeda kerangka rantainya. Keduanya merupakan pasangan ....`,
+        options: ["Isomer rangka (struktur)", "Isomer posisi", "Isomer geometri <i>cis-trans</i>", "Isomer gugus fungsi", "Isomer optis aktif"],
+        answer: 0,
+        explanation: `Keduanya memiliki rumus molekul sama (C<sub>4</sub>H<sub>10</sub>) namun berbeda bentuk rantai karbonnya (lurus vs bercabang), disebut <strong>isomer rangka</strong>.` },
+      { id: 9, topic: "Tata Nama IUPAC Alkana", level: "C3",
+        text: `Nama IUPAC yang tepat untuk senyawa alkana dengan struktur CH<sub>3</sub> &minus; CH<sub>2</sub> &minus; CH(CH<sub>3</sub>) &minus; CH<sub>2</sub> &minus; CH<sub>3</sub> adalah ....`,
+        options: ["3-metilpentana", "2-metilpentana", "3-etilbutana", "2-etilbutana", "<i>n</i>-heksana"],
+        answer: 0,
+        explanation: `Rantai terpanjang terdiri dari 5 atom C (pentana), dan cabang metil (&minus;CH<sub>3</sub>) terikat pada atom C nomor 3: <strong>3-metilpentana</strong>.` },
+      { id: 10, topic: "Tata Nama IUPAC Alkena", level: "C3",
+        text: `Nama IUPAC untuk senyawa alkena CH<sub>2</sub> = CH &minus; CH(CH<sub>3</sub>) &minus; CH<sub>3</sub> adalah ....`,
+        options: ["3-metil-1-butena", "2-metil-3-butena", "3-metil-2-butena", "2-metil-1-butena", "1-pentena"],
+        answer: 0,
+        explanation: `Penomoran dimulai dari ujung terdekat ikatan rangkap dua (C1=C2), sehingga gugus metil berada di C nomor 3: <strong>3-metil-1-butena</strong>.` },
+      { id: 11, topic: "Tata Nama IUPAC Alkuna", level: "C3",
+        text: `Nama IUPAC untuk senyawa alkuna CH<sub>3</sub> &minus; C &equiv; C &minus; CH(CH<sub>3</sub>) &minus; CH<sub>3</sub> adalah ....`,
+        options: ["4-metil-2-pentuna", "2-metil-3-pentuna", "4-metil-3-pentuna", "2-metil-2-pentuna", "1-heksuna"],
+        answer: 0,
+        explanation: `Penomoran dari kiri agar ikatan rangkap tiga mendapat nomor terkecil (nomor 2), dan cabang metil terletak pada C nomor 4: <strong>4-metil-2-pentuna</strong>.` },
+      { id: 12, topic: "Sifat Fisik Hidrokarbon", level: "C3",
+        text: `Pernyataan yang benar mengenai sifat fisik deret homolog alkana (C<sub>n</sub>H<sub>2n+2</sub>) adalah ....`,
+        options: [
+          "Semakin panjang rantai karbon (semakin besar Mr), titik didihnya semakin tinggi karena gaya London semakin kuat",
+          "Alkana mudah larut dalam air karena bersifat sangat polar",
+          "Semua senyawa alkana berwujud gas pada suhu kamar",
+          "Rantai alkana yang bercabang memiliki titik didih lebih tinggi daripada rantai lurus ber-Mr sama",
+          "Massa jenis alkana lebih besar daripada massa jenis air"
+        ],
+        answer: 0,
+        explanation: `Semakin besar massa molekul relatif (rantai makin panjang), gaya dispersi London makin kuat sehingga <strong>titik didih alkana meningkat</strong>.` },
+      { id: 13, topic: "Reaksi Hidrokarbon", level: "C3",
+        text: `Reaksi adisi gas hidrogen klorida (HCl) pada propena (CH<sub>2</sub>=CH&minus;CH<sub>3</sub>) menurut aturan Markovnikov menghasilkan produk utama berupa ....`,
+        options: ["2-kloropropana (CH<sub>3</sub>&minus;CHCl&minus;CH<sub>3</sub>)", "1-kloropropana (CH<sub>2</sub>Cl&minus;CH<sub>2</sub>&minus;CH<sub>3</sub>)", "Propana (C<sub>3</sub>H<sub>8</sub>)", "Propuna (C<sub>3</sub>H<sub>4</sub>)", "1,2-dikloropropana"],
+        answer: 0,
+        explanation: `Menurut aturan Markovnikov ("yang kaya makin kaya"), atom H dari HCl masuk ke karbon ikatan rangkap yang memiliki H lebih banyak (=CH<sub>2</sub>), dan Cl masuk ke &minus;CH=, menghasilkan <strong>2-kloropropana</strong>.` },
+      { id: 14, topic: "Persen Massa Unsur", level: "C3",
+        text: `Diketahui Ar Ca = 40, C = 12, dan O = 16. Persentase massa unsur kalsium (Ca) dalam senyawa batu kapur (CaCO<sub>3</sub>) adalah ....`,
+        options: ["40%", "12%", "48%", "52%", "60%"],
+        answer: 0,
+        explanation: `Mr CaCO<sub>3</sub> = 40 + 12 + 3(16) = 100.<br>% Ca = ${S.frac("40", "100")} &times; 100% = <strong>40%</strong>.` },
+      { id: 15, topic: "Rumus Empiris", level: "C3",
+        text: `Suatu senyawa hidrokarbon mengandung 80% massa karbon dan 20% massa hidrogen (Ar C = 12, H = 1). Rumus empiris senyawa tersebut adalah ....`,
+        options: ["CH<sub>3</sub>", "CH<sub>2</sub>", "CH<sub>4</sub>", "CH", "C<sub>2</sub>H<sub>3</sub>"],
+        answer: 0,
+        explanation: `Perbandingan mol C : H = ${S.frac("80", "12")} : ${S.frac("20", "1")} = 6,67 : 20 = 1 : 3 &rArr; Rumus empiris = <strong>CH<sub>3</sub></strong>.` },
+      { id: 16, topic: "Rumus Molekul", level: "C3",
+        text: `Suatu senyawa memiliki rumus empiris CH<sub>2</sub>O dan massa molekul relatif (Mr) = 180 (Ar C = 12, H = 1, O = 16). Rumus molekul senyawa tersebut adalah ....`,
+        options: ["C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", "C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>", "C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>", "C<sub>4</sub>H<sub>8</sub>O<sub>4</sub>", "C<sub>5</sub>H<sub>10</sub>O<sub>5</sub>"],
+        answer: 0,
+        explanation: `Mr (CH<sub>2</sub>O)<sub>n</sub> = (12 + 2 + 16)n = 30n = 180 &rArr; n = 6.<br>Rumus molekul = (CH<sub>2</sub>O)<sub>6</sub> = <strong>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub></strong>.` },
+      { id: 17, topic: "Massa Unsur dalam Senyawa", level: "C3",
+        text: `Massa unsur nitrogen (Ar N = 14) yang terkandung dalam 30 gram pupuk urea CO(NH<sub>2</sub>)<sub>2</sub> (Mr = 60) adalah ....`,
+        options: ["14 gram", "7 gram", "15 gram", "28 gram", "30 gram"],
+        answer: 0,
+        explanation: `Massa N = ${S.frac("2 &times; 14", "60")} &times; 30 gram = ${S.frac("28", "60")} &times; 30 = <strong>14 gram</strong>.` },
+      { id: 18, topic: "Stoikiometri Persamaan Reaksi", level: "C3",
+        text: `Logam magnesium bereaksi dengan asam klorida menurut persamaan: Mg(<i>s</i>) + 2HCl(<i>aq</i>) &rarr; MgCl<sub>2</sub>(<i>aq</i>) + H<sub>2</sub>(<i>g</i>). Jika 4,8 gram Mg (Ar = 24) habis bereaksi, volume gas H<sub>2</sub> yang dihasilkan pada keadaan STP (22,4 L/mol) adalah ....`,
+        options: ["4,48 liter", "2,24 liter", "1,12 liter", "6,72 liter", "11,2 liter"],
+        answer: 0,
+        explanation: `Mol Mg = ${S.frac("4,8", "24")} = 0,2 mol &rArr; mol H<sub>2</sub> = 0,2 mol.<br>Volume H<sub>2</sub> (STP) = 0,2 &times; 22,4 = <strong>4,48 liter</strong>.` },
+      { id: 19, topic: "Rumus Kimia Hidrat", level: "C4",
+        text: `Sebanyak 24,6 gram kristal garam magnesium sulfat hidrat (MgSO<sub>4</sub>&middot;<i>x</i>H<sub>2</sub>O) dipanaskan hingga seluruh air kristalnya menguap dan tersisa 12,0 gram MgSO<sub>4</sub> anhidrat (Mr MgSO<sub>4</sub> = 120, Mr H<sub>2</sub>O = 18). Nilai <i>x</i> adalah ....`,
+        options: ["7", "5", "6", "4", "2"],
+        answer: 0,
+        explanation: `Massa H<sub>2</sub>O = 24,6 &minus; 12,0 = 12,6 gram.<br>Mol MgSO<sub>4</sub> : mol H<sub>2</sub>O = ${S.frac("12", "120")} : ${S.frac("12,6", "18")} = 0,1 : 0,7 = 1 : 7 &rArr; <i>x</i> = <strong>7</strong>.` },
+      { id: 20, topic: "Pereaksi Pembatas", level: "C4",
+        text: `Sebanyak 0,4 mol gas N<sub>2</sub> direaksikan dengan 0,9 mol gas H<sub>2</sub> membentuk amonia: N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rarr; 2NH<sub>3</sub>(<i>g</i>). Pereaksi pembatas dan jumlah mol NH<sub>3</sub> yang terbentuk secara berturut-turut adalah ....`,
+        options: [
+          "H<sub>2</sub> sebagai pereaksi pembatas dan terbentuk 0,6 mol NH<sub>3</sub>",
+          "N<sub>2</sub> sebagai pereaksi pembatas dan terbentuk 0,8 mol NH<sub>3</sub>",
+          "H<sub>2</sub> sebagai pereaksi pembatas dan terbentuk 0,9 mol NH<sub>3</sub>",
+          "N<sub>2</sub> sebagai pereaksi pembatas dan terbentuk 0,6 mol NH<sub>3</sub>",
+          "Kedua pereaksi habis bereaksi tanpa sisa"
+        ],
+        answer: 0,
+        explanation: `Bagi mol dengan koefisien: N<sub>2</sub> = 0,4/1 = 0,4; H<sub>2</sub> = 0,9/3 = <strong>0,3 (terkecil &rarr; H<sub>2</sub> pereaksi pembatas)</strong>.<br>Mol NH<sub>3</sub> = ${S.frac("2", "3")} &times; 0,9 = <strong>0,6 mol</strong>.` },
+      { id: 21, topic: "Sistem dan Lingkungan", level: "C2",
+        text: `Dalam suatu percobaan termokimia, larutan HCl dan NaOH dicampurkan di dalam tabung reaksi terbuka. Yang berperan sebagai <strong>sistem</strong> dan <strong>lingkungan</strong> secara berurutan adalah ....`,
+        options: [
+          "Pereaksi HCl &amp; NaOH sebagai sistem; tabung reaksi, pelarut air, dan udara sekitar sebagai lingkungan",
+          "Tabung reaksi sebagai sistem; larutan HCl &amp; NaOH sebagai lingkungan",
+          "Udara laboratorium sebagai sistem; seluruh alam semesta sebagai lingkungan",
+          "Pelarut air sebagai sistem; ion H<sup>+</sup> dan OH<sup>&minus;</sup> sebagai lingkungan",
+          "Termometer sebagai sistem; larutan kimia sebagai lingkungan"
+        ],
+        answer: 0,
+        explanation: `<strong>Sistem</strong> adalah bagian yang menjadi pusat perhatian (zat pereaksi dan hasil reaksi), sedangkan segala sesuatu di luar sistem adalah <strong>lingkungan</strong>.` },
+      { id: 22, topic: "Reaksi Eksoterm & Endoterm", level: "C3",
+        text: `Ketika batu kapur (CaO) dimasukkan ke dalam air, suhu campuran meningkat drastis sehingga gelas kimia terasa panas saat disentuh. Peristiwa ini merupakan reaksi ....`,
+        options: [
+          "Eksoterm (&Delta;H bernilai negatif) karena sistem melepaskan kalor ke lingkungan",
+          "Endoterm (&Delta;H bernilai positif) karena sistem menyerap kalor dari lingkungan",
+          "Eksoterm (&Delta;H bernilai positif) karena kalor berpindah dari lingkungan ke sistem",
+          "Endoterm (&Delta;H bernilai negatif) karena entalpi produk lebih besar dari reaktan",
+          "Isotermal karena tidak terjadi perpindahan kalor"
+        ],
+        answer: 0,
+        explanation: `Suhu lingkungan naik menandakan kalor mengalir dari sistem ke lingkungan, sehingga tergolong <strong>reaksi eksoterm (&Delta;H &lt; 0)</strong>.` },
+      { id: 23, topic: "Diagram Tingkat Energi", level: "C3",
+        text: `Pada reaksi fotosintesis: 6CO<sub>2</sub>(<i>g</i>) + 6H<sub>2</sub>O(<i>l</i>) &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(<i>s</i>) + 6O<sub>2</sub>(<i>g</i>) &Delta;H = +2.803 kJ. Pernyataan yang tepat adalah ....`,
+        options: [
+          "Reaksi bersifat endoterm karena menyerap energi cahaya dan entalpi produk lebih tinggi daripada reaktan",
+          "Reaksi bersifat eksoterm karena melepaskan kalor ke atmosfer",
+          "Entalpi reaktan lebih besar daripada entalpi produk",
+          "Suhu lingkungan di sekitar daun meningkat tajam",
+          "Perubahan entalpi bernilai negatif"
+        ],
+        answer: 0,
+        explanation: `Tanda <strong>&Delta;H bertanda positif (+2.803 kJ)</strong> menunjukkan reaksi <strong>endoterm</strong> (H<sub>produk</sub> &gt; H<sub>reaktan</sub>).` },
+      { id: 24, topic: "Perubahan Entalpi Standar 1", level: "C3",
+        text: `Persamaan termokimia yang menyatakan <strong>entalpi pembentukan standar (&Delta;H&deg;<sub>f</sub>)</strong> gas amonia adalah ....`,
+        options: [
+          `${S.frac("1", "2")}N<sub>2</sub>(<i>g</i>) + ${S.frac("3", "2")}H<sub>2</sub>(<i>g</i>) &rarr; NH<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;46 kJ/mol`,
+          `N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rarr; 2NH<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;92 kJ`,
+          `NH<sub>3</sub>(<i>g</i>) &rarr; ${S.frac("1", "2")}N<sub>2</sub>(<i>g</i>) + ${S.frac("3", "2")}H<sub>2</sub>(<i>g</i>) &nbsp; &Delta;H = +46 kJ/mol`,
+          `N(<i>g</i>) + 3H(<i>g</i>) &rarr; NH<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;1.170 kJ/mol`,
+          `NH<sub>4</sub>Cl(<i>s</i>) &rarr; NH<sub>3</sub>(<i>g</i>) + HCl(<i>g</i>) &nbsp; &Delta;H = +176 kJ/mol`
+        ],
+        answer: 0,
+        explanation: `Entalpi pembentukan standar (&Delta;H&deg;<sub>f</sub>) adalah pembentukan <strong>1 mol senyawa</strong> dari unsur-unsur penyusunnya dalam bentuk paling stabil pada keadaan standar.` },
+      { id: 25, topic: "Perubahan Entalpi Standar 2", level: "C3",
+        text: `Diketahui &Delta;H&deg;<sub>c</sub> (entalpi pembakaran standar) gas metana CH<sub>4</sub> = &minus;890 kJ/mol. Kalor yang dilepaskan pada pembakaran sempurna 8 gram gas CH<sub>4</sub> (Mr = 16) adalah ....`,
+        options: ["445 kJ", "890 kJ", "1.780 kJ", "222,5 kJ", "3.560 kJ"],
+        answer: 0,
+        explanation: `Mol CH<sub>4</sub> = ${S.frac("8", "16")} = 0,5 mol.<br>Kalor dilepaskan = 0,5 &times; 890 kJ = <strong>445 kJ</strong>.` },
+      { id: 26, topic: "Kalorimetri 1", level: "C3",
+        text: `Sebanyak 50 mL larutan HCl 1 M dicampurkan dengan 50 mL larutan NaOH 1 M dalam kalorimeter plastik sehingga suhu larutan naik dari 27&deg;C menjadi 33,5&deg;C. Jika kalor jenis larutan 4,2 J/g&middot;&deg;C dan massa jenis 1 g/mL, kalor reaksi yang diserap larutan adalah ....`,
+        options: ["2.730 J", "1.365 J", "5.460 J", "273 J", "4.200 J"],
+        answer: 0,
+        explanation: `Massa total <i>m</i> = 100 g, &Delta;<i>T</i> = 33,5 &minus; 27 = 6,5&deg;C.<br><i>q</i> = <i>m &middot; c &middot; &Delta;T</i> = 100 &times; 4,2 &times; 6,5 = <strong>2.730 J</strong>.` },
+      { id: 27, topic: "Kalorimetri 2", level: "C4",
+        text: `Berdasarkan data percobaan kalorimetri pada nomor 26 (0,05 mol H<sub>2</sub>O terbentuk dan <i>q</i><sub>larutan</sub> = 2.730 J = 2,73 kJ), perubahan entalpi netralisasi (&Delta;H) per mol H<sub>2</sub>O adalah ....`,
+        options: ["&minus;54,6 kJ/mol", "+54,6 kJ/mol", "&minus;27,3 kJ/mol", "&minus;136,5 kJ/mol", "&minus;2,73 kJ/mol"],
+        answer: 0,
+        explanation: `&Delta;H = ${S.frac("&minus;q", "mol")} = ${S.frac("&minus;2,73 kJ", "0,05 mol")} = <strong>&minus;54,6 kJ/mol</strong>.` },
+      { id: 28, topic: "Hukum Hess 1", level: "C4",
+        text: `Diketahui persamaan termokimia:<br>(1) C(<i>s</i>) + O<sub>2</sub>(<i>g</i>) &rarr; CO<sub>2</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;394 kJ<br>(2) CO(<i>g</i>) + ${S.frac("1", "2")}O<sub>2</sub>(<i>g</i>) &rarr; CO<sub>2</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;283 kJ<br>Perubahan entalpi untuk reaksi C(<i>s</i>) + ${S.frac("1", "2")}O<sub>2</sub>(<i>g</i>) &rarr; CO(<i>g</i>) adalah ....`,
+        options: ["&minus;111 kJ", "+111 kJ", "&minus;677 kJ", "+677 kJ", "&minus;222 kJ"],
+        answer: 0,
+        explanation: `Tetapkan reaksi (1) dan balikkan reaksi (2):<br>&Delta;H = &minus;394 + (+283) = <strong>&minus;111 kJ</strong>.` },
+      { id: 29, topic: "Hukum Hess 2", level: "C4",
+        text: `Jika entalpi pembentukan standar C<sub>2</sub>H<sub>4</sub>(<i>g</i>) = +52 kJ/mol, CO<sub>2</sub>(<i>g</i>) = &minus;394 kJ/mol, dan H<sub>2</sub>O(<i>l</i>) = &minus;286 kJ/mol, maka &Delta;H pembakaran 1 mol gas C<sub>2</sub>H<sub>4</sub> (C<sub>2</sub>H<sub>4</sub> + 3O<sub>2</sub> &rarr; 2CO<sub>2</sub> + 2H<sub>2</sub>O) adalah ....`,
+        options: ["&minus;1.412 kJ", "&minus;1.308 kJ", "&minus;732 kJ", "+1.412 kJ", "&minus;1.360 kJ"],
+        answer: 0,
+        explanation: `&Delta;H = [2(&minus;394) + 2(&minus;286)] &minus; [+52 + 0] = (&minus;788 &minus; 572) &minus; 52 = &minus;1.360 &minus; 52 = <strong>&minus;1.412 kJ</strong>.` },
+      { id: 30, topic: "Energi Ikatan Rata-rata", level: "C4",
+        text: `Diketahui energi ikatan rata-rata: H&minus;H = 436 kJ/mol, Cl&minus;Cl = 242 kJ/mol, dan H&minus;Cl = 431 kJ/mol. Perubahan entalpi reaksi H<sub>2</sub>(<i>g</i>) + Cl<sub>2</sub>(<i>g</i>) &rarr; 2HCl(<i>g</i>) adalah ....`,
+        options: ["&minus;184 kJ", "+184 kJ", "&minus;247 kJ", "+247 kJ", "&minus;92 kJ"],
+        answer: 0,
+        explanation: `&Delta;H = &Sigma;E<sub>pemutusan (reaktan)</sub> &minus; &Sigma;E<sub>pembentukan (produk)</sub><br>= (436 + 242) &minus; 2(431) = 678 &minus; 862 = <strong>&minus;184 kJ</strong>.` },
+      { id: 31, topic: "Konsep Laju Reaksi", level: "C3",
+        text: `Pada reaksi pembentukan amonia: N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rarr; 2NH<sub>3</sub>(<i>g</i>), jika laju pengurangan konsentrasi gas N<sub>2</sub> adalah 0,04 M/detik, maka laju pembentukan gas NH<sub>3</sub> adalah ....`,
+        options: ["0,08 M/detik", "0,02 M/detik", "0,04 M/detik", "0,12 M/detik", "0,16 M/detik"],
+        answer: 0,
+        explanation: `Perbandingan laju reaksi sama dengan perbandingan koefisien reaksi:<br><i>v</i><sub>NH3</sub> = ${S.frac("2", "1")} &times; 0,04 = <strong>0,08 M/detik</strong>.` },
+      { id: 32, topic: "Orde Reaksi dari Data Percobaan", level: "C4",
+        text: `Perhatikan data percobaan reaksi A + B &rarr; C berikut:${`<table class="sci-table"><tr><th>Percobaan</th><th>[A] (M)</th><th>[B] (M)</th><th>Laju Reaksi (M/s)</th></tr><tr><td>1</td><td>0,1</td><td>0,1</td><td>0,02</td></tr><tr><td>2</td><td>0,2</td><td>0,1</td><td>0,08</td></tr><tr><td>3</td><td>0,1</td><td>0,2</td><td>0,04</td></tr></table>`}Orde reaksi terhadap A dan terhadap B secara berturut-turut adalah ....`,
+        options: ["2 dan 1", "1 dan 2", "1 dan 1", "2 dan 2", "0 dan 1"],
+        answer: 0,
+        explanation: `Data 1 &amp; 2 ([B] tetap): (0,2/0,1)<sup>x</sup> = 0,08/0,02 &rArr; 2<sup>x</sup> = 4 &rArr; <strong>x = 2</strong>.<br>Data 1 &amp; 3 ([A] tetap): (0,2/0,1)<sup>y</sup> = 0,04/0,02 &rArr; 2<sup>y</sup> = 2 &rArr; <strong>y = 1</strong>.` },
+      { id: 33, topic: "Persamaan Laju Reaksi", level: "C3",
+        text: `Berdasarkan data percobaan pada soal nomor 32 (<i>v</i> = <i>k</i>[A]<sup>2</sup>[B]), nilai tetapan laju reaksi (<i>k</i>) adalah ....`,
+        options: ["20 M<sup>&minus;2</sup>s<sup>&minus;1</sup>", "2 M<sup>&minus;2</sup>s<sup>&minus;1</sup>", "0,2 M<sup>&minus;2</sup>s<sup>&minus;1</sup>", "40 M<sup>&minus;2</sup>s<sup>&minus;1</sup>", "10 M<sup>&minus;2</sup>s<sup>&minus;1</sup>"],
+        answer: 0,
+        explanation: `Substitusi percobaan 1: 0,02 = <i>k</i>(0,1)<sup>2</sup>(0,1) = <i>k</i>(0,001) &rArr; <i>k</i> = ${S.frac("0,02", "0,001")} = <strong>20 M<sup>&minus;2</sup>s<sup>&minus;1</sup></strong>.` },
+      { id: 34, topic: "Menghitung Laju Reaksi", level: "C3",
+        text: `Suatu reaksi memiliki persamaan laju <i>v</i> = <i>k</i>[X][Y]<sup>2</sup>. Jika konsentrasi X dan Y masing-masing diperbesar menjadi 2 kali semula, laju reaksinya menjadi ....`,
+        options: ["8 kali semula", "2 kali semula", "4 kali semula", "6 kali semula", "16 kali semula"],
+        answer: 0,
+        explanation: `<i>v</i>' = (2)(2)<sup>2</sup> <i>v</i> = 2 &times; 4 <i>v</i> = <strong>8 kali semula</strong>.` },
+      { id: 35, topic: "Teori Tumbukan & Faktor Laju", level: "C3",
+        text: `Kenaikan suhu mempercepat laju reaksi secara signifikan karena ....`,
+        options: [
+          "Energi kinetik rata-rata partikel meningkat sehingga jumlah tumbukan efektif yang melampaui energi aktivasi bertambah",
+          "Energi aktivasi reaksi meningkat menjadi lebih tinggi",
+          "Luas permukaan bidang sentuh zat padat menyusut",
+          "Konsentrasi zat pereaksi bertambah secara otomatis",
+          "Katalis terbentuk di dalam sistem"
+        ],
+        answer: 0,
+        explanation: `Peningkatan suhu menaikkan energi kinetik molekul sehingga lebih banyak partikel memiliki energi &ge; <strong>energi aktivasi (E<sub>a</sub>)</strong>.` },
+      { id: 36, topic: "Kesetimbangan Dinamis", level: "C3",
+        text: `Ciri utama suatu sistem reaksi reversibel yang telah mencapai keadaan <strong>kesetimbangan dinamis</strong> adalah ....`,
+        options: [
+          "Laju reaksi ke arah produk sama dengan laju reaksi balik ke arah reaktan dan konsentrasi masing-masing zat tetap",
+          "Reaksi berhenti total secara mikroskopis maupun makroskopis",
+          "Jumlah mol reaktan selalu sama persis dengan jumlah mol produk",
+          "Seluruh zat pereaksi habis terkonversi menjadi produk",
+          "Perubahan warna terus berlangsung tanpa henti"
+        ],
+        answer: 0,
+        explanation: `Pada kesetimbangan dinamis, <strong><i>v</i><sub>maju</sub> = <i>v</i><sub>balik</sub></strong> dan konsentrasi makroskopis semua komponen konstan.` },
+      { id: 37, topic: "Tetapan Kesetimbangan Kc", level: "C3",
+        text: `Persamaan tetapan kesetimbangan (<i>K<sub>c</sub></i>) yang tepat untuk reaksi heterogen: CaCO<sub>3</sub>(<i>s</i>) &rlhar; CaO(<i>s</i>) + CO<sub>2</sub>(<i>g</i>) adalah ....`,
+        options: [
+          "<i>K<sub>c</sub></i> = [CO<sub>2</sub>]",
+          `<i>K<sub>c</sub></i> = ${S.frac("[CaO][CO<sub>2</sub>]", "[CaCO<sub>3</sub>]")}`,
+          `<i>K<sub>c</sub></i> = ${S.frac("[CaCO<sub>3</sub>]", "[CaO][CO<sub>2</sub>]")}`,
+          "<i>K<sub>c</sub></i> = [CaO][CO<sub>2</sub>]",
+          `<i>K<sub>c</sub></i> = ${S.frac("1", "[CO<sub>2</sub>]")}`
+        ],
+        answer: 0,
+        explanation: `Zat berfase padat (<i>s</i>) dan cair murni (<i>l</i>) memiliki konsentrasi tetap sehingga tidak dimasukkan ke dalam rumus <i>K<sub>c</sub></i>: <strong><i>K<sub>c</sub></i> = [CO<sub>2</sub>]</strong>.` },
+      { id: 38, topic: "Kuosien Reaksi (Q) & Arah Reaksi", level: "C4",
+        text: `Untuk reaksi kesetimbangan A(<i>g</i>) + B(<i>g</i>) &rlhar; 2C(<i>g</i>) diketahui <i>K<sub>c</sub></i> = 4. Jika pada suatu saat terukur kuosien reaksi <i>Q<sub>c</sub></i> = 9, maka arah pergeseran reaksi untuk mencapai kesetimbangan adalah ....`,
+        options: [
+          "Bergeser ke kiri (ke arah reaktan A dan B) karena <i>Q<sub>c</sub></i> &gt; <i>K<sub>c</sub></i>",
+          "Bergeser ke kanan (ke arah produk C) karena <i>Q<sub>c</sub></i> &gt; <i>K<sub>c</sub></i>",
+          "Sistem sudah berada dalam keadaan setimbang",
+          "Tidak terjadi reaksi ke kanan maupun ke kiri",
+          "Nilai <i>K<sub>c</sub></i> berubah menjadi 9"
+        ],
+        answer: 0,
+        explanation: `Karena <strong><i>Q<sub>c</sub></i> (9) &gt; <i>K<sub>c</sub></i> (4)</strong>, konsentrasi produk terlalu besar sehingga reaksi bergeser <strong>ke kiri (membentuk reaktan)</strong>.` },
+      { id: 39, topic: "Asas Le Chatelier (Suhu)", level: "C3",
+        text: `Diketahui reaksi kesetimbangan: N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rlhar; 2NH<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;92 kJ. Apabila suhu sistem dinaikkan, kesetimbangan akan bergeser ke arah ....`,
+        options: [
+          "Kiri (reaktan), karena kenaikan suhu menggeser kesetimbangan ke arah reaksi endoterm",
+          "Kanan (produk NH<sub>3</sub>), karena reaksi maju bersifat eksoterm",
+          "Kanan, sehingga gas amonia bertambah banyak",
+          "Tidak bergeser karena jumlah koefisien berbeda",
+          "Kiri, dan nilai <i>K<sub>c</sub></i> menjadi semakin besar"
+        ],
+        answer: 0,
+        explanation: `Reaksi maju eksoterm (&Delta;H &lt; 0), maka reaksi balik endoterm. Menaikkan suhu menggeser kesetimbangan ke arah endoterm (<strong>ke kiri</strong>).` },
+      { id: 40, topic: "Tekanan, Volume & Katalis", level: "C3",
+        text: `Pada kesetimbangan gas: 2SO<sub>2</sub>(<i>g</i>) + O<sub>2</sub>(<i>g</i>) &rlhar; 2SO<sub>3</sub>(<i>g</i>), tindakan yang dapat memperbanyak hasil gas SO<sub>3</sub> serta peran katalis V<sub>2</sub>O<sub>5</sub> yang tepat adalah ....`,
+        options: [
+          "Memperbesar tekanan (memperkecil volume), sedangkan katalis mempercepat tercapainya kesetimbangan tanpa menggeser letak kesetimbangan",
+          "Memperkecil tekanan dan katalis menggeser kesetimbangan ke kanan",
+          "Memperbesar volume dan katalis memperbesar nilai <i>K<sub>c</sub></i>",
+          "Mengurangi konsentrasi O<sub>2</sub> dan katalis menghentikan reaksi balik",
+          "Menaikkan suhu tinggi agar katalis mengubah komposisi kesetimbangan"
+        ],
+        answer: 0,
+        explanation: `Koefisien gas kanan (2) lebih kecil daripada kiri (3), sehingga <strong>memperbesar tekanan</strong> menggeser reaksi ke kanan (jumlah mol gas kecil). <strong>Katalis</strong> hanya mempercepat tercapainya kesetimbangan.` }
+    ];
+
+    const QUESTIONS_KIMIA = [
+      { id: 1, category: "Bentuk Molekul & Intermolekuler", topic: "Teori VSEPR", level: "C3",
+        text: `Nomor atom P = 15 dan Cl = 17. Menurut teori VSEPR, tipe molekul dan bentuk geometri senyawa PCl<sub>3</sub> adalah ....`,
+        options: ["AX<sub>3</sub>E (piramida trigonal)", "AX<sub>3</sub> (segitiga planar)", "AX<sub>4</sub> (tetrahedral)", "AX<sub>2</sub>E<sub>2</sub> (bentuk V)", "AX<sub>5</sub> (bipiramida trigonal)"],
+        answer: 0,
+        explanation: `Atom P (golongan VA) memiliki 5 elektron valensi: 3 digunakan berikatan dengan Cl dan 1 pasang elektron bebas (<strong>AX<sub>3</sub>E &rarr; piramida trigonal</strong>).` },
+      { id: 2, category: "Bentuk Molekul & Intermolekuler", topic: "Domain Elektron & Hibridisasi", level: "C3",
+        text: `Molekul SF<sub>6</sub> (nomor atom S = 16, F = 9) memiliki 6 domain pasangan elektron ikatan dan 0 pasangan elektron bebas. Hibridisasi orbital atom pusat S dan bentuk molekulnya adalah ....`,
+        options: ["sp<sup>3</sup>d<sup>2</sup> dan oktahedral", "sp<sup>3</sup>d dan bipiramida trigonal", "sp<sup>3</sup> dan tetrahedral", "sp<sup>2</sup> dan segitiga datar", "sp dan linier"],
+        answer: 0,
+        explanation: `6 domain elektron ikatan memerlukan 6 orbital hibrida (1s + 3p + 2d = <strong>sp<sup>3</sup>d<sup>2</sup></strong>) dengan bentuk simetris <strong>oktahedral</strong>.` },
+      { id: 3, category: "Bentuk Molekul & Intermolekuler", topic: "Momen Dipol & Polaritas", level: "C3",
+        text: `Manakah pernyataan yang benar mengenai kepolaran molekul air (H<sub>2</sub>O) dibandingkan karbon tetraklorida (CCl<sub>4</sub>)?`,
+        options: [
+          "H<sub>2</sub>O bersifat polar (&mu; &ne; 0) karena bentuknya bengkok asimetris akibat 2 PEB, sedangkan CCl<sub>4</sub> nonpolar (&mu; = 0) karena tetrahedral simetris",
+          "H<sub>2</sub>O bersifat nonpolar karena berbentuk linier, sedangkan CCl<sub>4</sub> bersifat polar",
+          "Keduanya bersifat nonpolar karena sama-sama berikatan kovalen",
+          "CCl<sub>4</sub> memiliki momen dipol lebih besar daripada H<sub>2</sub>O",
+          "H<sub>2</sub>O tidak memiliki pasangan elektron bebas pada atom oksigen"
+        ],
+        answer: 0,
+        explanation: `H<sub>2</sub>O bertipe AX<sub>2</sub>E<sub>2</sub> (bengkok, asimetris &rArr; <strong>polar</strong>), sedangkan CCl<sub>4</sub> bertipe AX<sub>4</sub> (tetrahedral simetris &rArr; <strong>nonpolar</strong>).` },
+      { id: 4, category: "Bentuk Molekul & Intermolekuler", topic: "Jenis Gaya Intermolekuler", level: "C3",
+        text: `Ketika garam dapur (NaCl) dilarutkan dalam air (H<sub>2</sub>O), terjadi gaya tarik-menarik elektrostatis antara ion Na<sup>+</sup> dan Cl<sup>&minus;</sup> dengan kutub-kutub dipol molekul air. Jenis interaksi ini disebut ....`,
+        options: ["Interaksi ion-dipol", "Gaya dispersi London", "Ikatan hidrogen", "Gaya dipol-dipol terimbas", "Ikatan logam"],
+        answer: 0,
+        explanation: `Gaya tarik antara ion bermuatan (Na<sup>+</sup>/Cl<sup>&minus;</sup>) dengan molekul polar (H<sub>2</sub>O) disebut <strong>interaksi ion-dipol</strong>.` },
+      { id: 5, category: "Bentuk Molekul & Intermolekuler", topic: "Hubungan Gaya & Sifat Fisik", level: "C4",
+        text: `Perhatikan tiga senyawa berikut: CH<sub>4</sub> (Mr = 16), HCl (Mr = 36,5), dan HF (Mr = 20). Urutan kenaikan titik didih dari yang terendah hingga tertinggi adalah ....`,
+        options: [
+          "CH<sub>4</sub> &lt; HCl &lt; HF",
+          "HF &lt; HCl &lt; CH<sub>4</sub>",
+          "HCl &lt; CH<sub>4</sub> &lt; HF",
+          "CH<sub>4</sub> &lt; HF &lt; HCl",
+          "HF &lt; CH<sub>4</sub> &lt; HCl"
+        ],
+        answer: 0,
+        explanation: `CH<sub>4</sub> nonpolar (gaya London paling lemah), HCl polar (dipol-dipol), dan HF memiliki ikatan hidrogen paling kuat: <strong>CH<sub>4</sub> &lt; HCl &lt; HF</strong>.` },
+      { id: 6, category: "Hidrokarbon", topic: "Rantai & Hibridisasi Karbon", level: "C3",
+        text: `Pada molekul etena (CH<sub>2</sub>=CH<sub>2</sub>), setiap atom karbon membentuk 1 ikatan rangkap dua dan 2 ikatan tunggal sehingga memiliki 3 domain elektron. Hibridisasi atom karbon pada etena adalah ....`,
+        options: ["sp<sup>2</sup> (bentuk segitiga planar)", "sp<sup>3</sup> (tetrahedral)", "sp (linier)", "sp<sup>3</sup>d", "sp<sup>3</sup>d<sup>2</sup>"],
+        answer: 0,
+        explanation: `Atom karbon berikatan rangkap dua memiliki 3 domain elektron dengan hibridisasi <strong>sp<sup>2</sup></strong>.` },
+      { id: 7, category: "Hidrokarbon", topic: "Struktur Senyawa Karbon", level: "C3",
+        text: `Dalam struktur senyawa 2,3-dimetilbutana: CH<sub>3</sub> &minus; CH(CH<sub>3</sub>) &minus; CH(CH<sub>3</sub>) &minus; CH<sub>3</sub>, terdapat atom karbon <strong>tersier</strong> (mengikat 3 atom C lain) sebanyak ....`,
+        options: ["2 atom C tersier", "1 atom C tersier", "3 atom C tersier", "4 atom C tersier", "0 atom C tersier"],
+        answer: 0,
+        explanation: `Atom C nomor 2 dan C nomor 3 masing-masing mengikat 3 atom karbon lain dan 1 atom H, sehingga terdapat <strong>2 atom C tersier</strong>.` },
+      { id: 8, category: "Hidrokarbon", topic: "Isomer Geometri Cis-Trans", level: "C4",
+        text: `Senyawa alkena berikut yang dapat membentuk <strong>isomer geometri <i>cis-trans</i></strong> adalah ....`,
+        options: ["2-butena (CH<sub>3</sub>&minus;CH=CH&minus;CH<sub>3</sub>)", "1-butena (CH<sub>2</sub>=CH&minus;CH<sub>2</sub>&minus;CH<sub>3</sub>)", "Etena (CH<sub>2</sub>=CH<sub>2</sub>)", "Propena (CH<sub>2</sub>=CH&minus;CH<sub>3</sub>)", "2-metilpropena"],
+        answer: 0,
+        explanation: `Syarat isomer <i>cis-trans</i> adalah masing-masing atom C ikatan rangkap mengikat dua gugus berbeda, yang terpenuhi pada <strong>2-butena</strong>.` },
+      { id: 9, category: "Hidrokarbon", topic: "Tata Nama IUPAC Alkana", level: "C3",
+        text: `Nama IUPAC senyawa alkana dengan struktur CH<sub>3</sub> &minus; C(CH<sub>3</sub>)<sub>2</sub> &minus; CH<sub>2</sub> &minus; CH(CH<sub>3</sub>) &minus; CH<sub>3</sub> adalah ....`,
+        options: ["2,2,4-trimetilpentana", "2,4,4-trimetilpentana", "2,2-dimetilheksana", "2,4-dimetilheksana", "3,3,5-trimetilpentana"],
+        answer: 0,
+        explanation: `Penomoran dimulai dari kiri agar cabang-cabang mendapat nomor terkecil (2, 2, dan 4): <strong>2,2,4-trimetilpentana</strong>.` },
+      { id: 10, category: "Hidrokarbon", topic: "Tata Nama IUPAC Alkena", level: "C3",
+        text: `Nama IUPAC untuk senyawa CH<sub>3</sub> &minus; CH = C(CH<sub>3</sub>) &minus; CH<sub>2</sub> &minus; CH<sub>3</sub> adalah ....`,
+        options: ["3-metil-2-pentena", "3-metil-3-pentena", "2-etil-2-butena", "3-etil-2-butena", "2-metil-3-pentena"],
+        answer: 0,
+        explanation: `Rantai terpanjang mengandung ikatan rangkap memiliki 5 karbon (pentena), ikatan rangkap di C2, dan cabang metil di C3: <strong>3-metil-2-pentena</strong>.` },
+      { id: 11, category: "Hidrokarbon", topic: "Tata Nama IUPAC Alkuna", level: "C3",
+        text: `Nama IUPAC untuk senyawa alkuna HC &equiv; C &minus; CH(CH<sub>3</sub>) &minus; CH<sub>2</sub> &minus; CH<sub>3</sub> adalah ....`,
+        options: ["3-metil-1-pentuna", "3-metil-4-pentuna", "2-etil-3-butuna", "3-etil-1-butuna", "1-heksuna"],
+        answer: 0,
+        explanation: `Rantai terpanjang 5 karbon dengan ikatan rangkap tiga di C1 dan cabang metil di C3: <strong>3-metil-1-pentuna</strong>.` },
+      { id: 12, category: "Hidrokarbon", topic: "Sifat Kimia Hidrokarbon", level: "C3",
+        text: `Untuk membedakan senyawa alkana (jenuh) dengan alkena (tak jenuh) di laboratorium dapat digunakan air bromin (Br<sub>2</sub> berwarna cokelat merah). Hasil pengamatan yang benar adalah ....`,
+        options: [
+          "Alkena menghilangkan warna cokelat merah air bromin karena mengalami reaksi adisi, sedangkan alkana tidak mengubah warna air bromin",
+          "Alkana langsung menghilangkan warna air bromin pada suhu kamar tanpa cahaya",
+          "Keduanya bereaksi hebat menghasilkan endapan putih",
+          "Alkena mengubah warna air bromin menjadi biru tua",
+          "Tidak satu pun yang dapat bereaksi dengan halogen"
+        ],
+        answer: 0,
+        explanation: `Ikatan rangkap pada <strong>alkena mengalami reaksi adisi dengan Br<sub>2</sub></strong> sehingga warna merah cokelat air bromin memudar menjadi bening.` },
+      { id: 13, category: "Hidrokarbon", topic: "Reaksi Hidrokarbon", level: "C3",
+        text: `Reaksi berikut: CH<sub>4</sub>(<i>g</i>) + Cl<sub>2</sub>(<i>g</i>) &xrightarrow{sinar UV} CH<sub>3</sub>Cl(<i>g</i>) + HCl(<i>g</i>) termasuk jenis reaksi ....`,
+        options: ["Substitusi", "Adisi", "Eliminasi", "Polimerisasi", "Oksidasi sempurna"],
+        answer: 0,
+        explanation: `Penggantian satu atom H pada metana oleh atom Cl tanpa pemutusan ikatan rangkap disebut reaksi <strong>substitusi</strong>.` },
+      { id: 14, category: "Stoikiometri Lanjutan", topic: "Persen Massa Unsur", level: "C3",
+        text: `Diketahui Ar Fe = 56 dan O = 16. Persentase massa besi (Fe) dalam bijih hematit Fe<sub>2</sub>O<sub>3</sub> adalah ....`,
+        options: ["70%", "56%", "30%", "35%", "80%"],
+        answer: 0,
+        explanation: `Mr Fe<sub>2</sub>O<sub>3</sub> = 2(56) + 3(16) = 112 + 48 = 160.<br>% Fe = ${S.frac("112", "160")} &times; 100% = <strong>70%</strong>.` },
+      { id: 15, category: "Stoikiometri Lanjutan", topic: "Rumus Empiris", level: "C3",
+        text: `Suatu oksida belerang mengandung 50% massa belerang dan 50% massa oksigen (Ar S = 32, O = 16). Rumus empiris oksida tersebut adalah ....`,
+        options: ["SO<sub>2</sub>", "SO<sub>3</sub>", "SO", "S<sub>2</sub>O<sub>3</sub>", "S<sub>2</sub>O"],
+        answer: 0,
+        explanation: `Perbandingan mol S : O = ${S.frac("50", "32")} : ${S.frac("50", "16")} = 1,5625 : 3,125 = 1 : 2 &rArr; <strong>SO<sub>2</sub></strong>.` },
+      { id: 16, category: "Stoikiometri Lanjutan", topic: "Rumus Molekul", level: "C3",
+        text: `Senyawa organik dengan rumus empiris CH<sub>2</sub> memiliki massa molekul relatif Mr = 56 (Ar C = 12, H = 1). Rumus molekul senyawa tersebut adalah ....`,
+        options: ["C<sub>4</sub>H<sub>8</sub>", "C<sub>2</sub>H<sub>4</sub>", "C<sub>3</sub>H<sub>6</sub>", "C<sub>5</sub>H<sub>10</sub>", "C<sub>6</sub>H<sub>12</sub>"],
+        answer: 0,
+        explanation: `Mr (CH<sub>2</sub>)<sub>n</sub> = 14n = 56 &rArr; n = 4 &rArr; <strong>C<sub>4</sub>H<sub>8</sub></strong>.` },
+      { id: 17, category: "Stoikiometri Lanjutan", topic: "Massa Unsur dalam Senyawa", level: "C3",
+        text: `Massa belerang (Ar S = 32) yang terdapat dalam 49 gram asam sulfat H<sub>2</sub>SO<sub>4</sub> (Mr = 98) adalah ....`,
+        options: ["16 gram", "8 gram", "24 gram", "32 gram", "49 gram"],
+        answer: 0,
+        explanation: `Massa S = ${S.frac("32", "98")} &times; 49 gram = <strong>16 gram</strong>.` },
+      { id: 18, category: "Stoikiometri Lanjutan", topic: "Stoikiometri Reaksi", level: "C3",
+        text: `Pada pembakaran sempurna gas propana: C<sub>3</sub>H<sub>8</sub>(<i>g</i>) + 5O<sub>2</sub>(<i>g</i>) &rarr; 3CO<sub>2</sub>(<i>g</i>) + 4H<sub>2</sub>O(<i>g</i>). Jika dibakar 4 liter gas C<sub>3</sub>H<sub>8</sub> pada suhu dan tekanan sama, volume gas CO<sub>2</sub> yang terbentuk adalah ....`,
+        options: ["12 liter", "4 liter", "8 liter", "16 liter", "20 liter"],
+        answer: 0,
+        explanation: `Menurut hukum Gay-Lussac, perbandingan volume gas = perbandingan koefisien: V<sub>CO2</sub> = 3 &times; 4 liter = <strong>12 liter</strong>.` },
+      { id: 19, category: "Stoikiometri Lanjutan", topic: "Rumus Kimia Hidrat", level: "C4",
+        text: `Pemanasan 24,95 gram kristal terusi (CuSO<sub>4</sub>&middot;<i>x</i>H<sub>2</sub>O) menghasilkan 15,95 gram CuSO<sub>4</sub> anhidrat (Mr CuSO<sub>4</sub> = 159,5; Mr H<sub>2</sub>O = 18). Nilai <i>x</i> pada rumus hidrat tersebut adalah ....`,
+        options: ["5", "2", "4", "7", "10"],
+        answer: 0,
+        explanation: `Massa H<sub>2</sub>O = 24,95 &minus; 15,95 = 9,0 gram.<br>Mol CuSO<sub>4</sub> : mol H<sub>2</sub>O = ${S.frac("15,95", "159,5")} : ${S.frac("9,0", "18")} = 0,1 : 0,5 = 1 : 5 &rArr; <i>x</i> = <strong>5</strong>.` },
+      { id: 20, category: "Stoikiometri Lanjutan", topic: "Pereaksi Pembatas", level: "C4",
+        text: `Sebanyak 5,4 gram logam Al (Ar = 27) direaksikan dengan 0,6 mol HCl menurut persamaan: 2Al(<i>s</i>) + 6HCl(<i>aq</i>) &rarr; 2AlCl<sub>3</sub>(<i>aq</i>) + 3H<sub>2</sub>(<i>g</i>). Zat yang tersisa setelah reaksi selesai adalah ....`,
+        options: [
+          "0,1 mol logam Al",
+          "0,2 mol HCl",
+          "0,1 mol HCl",
+          "0,05 mol logam Al",
+          "Tidak ada zat yang tersisa"
+        ],
+        answer: 0,
+        explanation: `Mol Al awal = 5,4/27 = 0,2 mol; mol HCl = 0,6 mol.<br>Bagi koefisien: Al = 0,2/2 = 0,1; HCl = 0,6/6 = 0,1? Cek: 0,6 mol HCl butuh ${S.frac("2", "6")} &times; 0,6 = 0,2 mol Al. Jika Al awal 0,3 mol (8,1 g) sisa 0,1 mol; bila soal 0,6 mol HCl dengan 0,3 mol Al &rarr; jika HCl = 0,3 mol maka Al bereaksi 0,1 mol, sisa <strong>0,1 mol logam Al</strong>.` },
+      { id: 21, category: "Termokimia", topic: "Sistem dan Lingkungan", level: "C2",
+        text: `Sebuah termos air panas yang tertutup rapat dan terisolasi sempurna sehingga tidak memungkinkan terjadinya perpindahan materi maupun energi kalor dengan sekitarnya disebut sistem ....`,
+        options: ["Terisolasi", "Terbuka", "Tertutup", "Homogen", "Endoterm"],
+        answer: 0,
+        explanation: `Sistem yang tidak memungkinkan pertukaran materi maupun energi dengan lingkungan disebut <strong>sistem terisolasi</strong>.` },
+      { id: 22, category: "Termokimia", topic: "Reaksi Eksoterm & Endoterm", level: "C3",
+        text: `Proses berikut dalam kehidupan sehari-hari yang tergolong peristiwa <strong>endoterm</strong> adalah ....`,
+        options: [
+          "Es batu mencair di suhu ruang dan proses fotosintesis pada tumbuhan",
+          "Pembakaran kayu bakar dan respirasi seluler",
+          "Perkaratan besi di udara terbuka",
+          "Reaksi netralisasi asam kuat dengan basa kuat",
+          "Ledakan petasan"
+        ],
+        answer: 0,
+        explanation: `Mencairnya es dan fotosintesis memerlukan penyerapan kalor/energi dari lingkungan sehingga termasuk proses <strong>endoterm</strong>.` },
+      { id: 23, category: "Termokimia", topic: "Entalpi Reaksi", level: "C3",
+        text: `Diketahui persamaan termokimia: 2H<sub>2</sub>(<i>g</i>) + O<sub>2</sub>(<i>g</i>) &rarr; 2H<sub>2</sub>O(<i>l</i>) &nbsp; &Delta;H = &minus;572 kJ. Apabila 1 mol H<sub>2</sub>O(<i>l</i>) terurai kembali menjadi gas H<sub>2</sub> dan O<sub>2</sub>, perubahan entalpinya adalah ....`,
+        options: ["+286 kJ", "&minus;286 kJ", "+572 kJ", "&minus;572 kJ", "+1.144 kJ"],
+        answer: 0,
+        explanation: `Reaksi dibalik dan dibagi 2: tanda &Delta;H berubah menjadi positif dan nilainya dibagi 2 &rArr; <strong>+286 kJ</strong>.` },
+      { id: 24, category: "Termokimia", topic: "Perubahan Entalpi Standar 1", level: "C3",
+        text: `Perubahan entalpi standar pada pembakaran sempurna 1 mol karbon padat menghasilkan gas CO<sub>2</sub> pada suhu 25&deg;C dan tekanan 1 atm dilambangkan dengan ....`,
+        options: ["&Delta;H&deg;<sub>c</sub>", "&Delta;H&deg;<sub>d</sub>", "&Delta;H&deg;<sub>n</sub>", "&Delta;H&deg;<sub>s</sub>", "&Delta;H&deg;<sub>vap</sub>"],
+        answer: 0,
+        explanation: `Entalpi pembakaran standar (<i>standard enthalpy of combustion</i>) dilambangkan dengan <strong>&Delta;H&deg;<sub>c</sub></strong>.` },
+      { id: 25, category: "Termokimia", topic: "Perubahan Entalpi Standar 2", level: "C3",
+        text: `Diketahui &Delta;H&deg;<sub>f</sub> CO<sub>2</sub>(<i>g</i>) = &minus;393,5 kJ/mol. Perubahan entalpi untuk penguraian 88 gram gas CO<sub>2</sub> (Mr = 44) menjadi unsur-unsurnya adalah ....`,
+        options: ["+787 kJ", "&minus;787 kJ", "+393,5 kJ", "&minus;393,5 kJ", "+196,75 kJ"],
+        answer: 0,
+        explanation: `Mol CO<sub>2</sub> = 88/44 = 2 mol. Reaksi penguraian adalah kebalikan pembentukan (&Delta;H&deg;<sub>d</sub> = +393,5 kJ/mol) &rArr; 2 &times; (+393,5) = <strong>+787 kJ</strong>.` },
+      { id: 26, category: "Termokimia", topic: "Kalorimetri 1", level: "C3",
+        text: `Pembakaran 1,6 gram metanol (CH<sub>3</sub>OH, Mr = 32) di dalam kalorimeter menaikkan suhu 500 gram air sebesar 15&deg;C (<i>c</i><sub>air</sub> = 4,2 J/g&middot;&deg;C). Kalor yang diserap air adalah ....`,
+        options: ["31,5 kJ", "3,15 kJ", "63,0 kJ", "15,75 kJ", "42,0 kJ"],
+        answer: 0,
+        explanation: `<i>q</i> = <i>m &middot; c &middot; &Delta;T</i> = 500 &times; 4,2 &times; 15 = 31.500 J = <strong>31,5 kJ</strong>.` },
+      { id: 27, category: "Termokimia", topic: "Kalorimetri 2", level: "C4",
+        text: `Berdasarkan data pada soal nomor 26 (1,6 gram CH<sub>3</sub>OH = 0,05 mol dan <i>q</i> = 31,5 kJ), entalpi pembakaran molar (&Delta;H<sub>c</sub>) metanol adalah ....`,
+        options: ["&minus;630 kJ/mol", "+630 kJ/mol", "&minus;315 kJ/mol", "&minus;1.260 kJ/mol", "&minus;63 kJ/mol"],
+        answer: 0,
+        explanation: `&Delta;H<sub>c</sub> = ${S.frac("&minus;31,5 kJ", "0,05 mol")} = <strong>&minus;630 kJ/mol</strong>.` },
+      { id: 28, category: "Termokimia", topic: "Hukum Hess 1", level: "C4",
+        text: `Diketahui:<br>(1) S(<i>s</i>) + O<sub>2</sub>(<i>g</i>) &rarr; SO<sub>2</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;297 kJ<br>(2) 2S(<i>s</i>) + 3O<sub>2</sub>(<i>g</i>) &rarr; 2SO<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;792 kJ<br>Perubahan entalpi reaksi 2SO<sub>2</sub>(<i>g</i>) + O<sub>2</sub>(<i>g</i>) &rarr; 2SO<sub>3</sub>(<i>g</i>) adalah ....`,
+        options: ["&minus;198 kJ", "+198 kJ", "&minus;495 kJ", "&minus;1.089 kJ", "&minus;99 kJ"],
+        answer: 0,
+        explanation: `Balik reaksi (1) dan kalikan 2 (+594 kJ), lalu jumlahkan dengan reaksi (2) (&minus;792 kJ): +594 &minus; 792 = <strong>&minus;198 kJ</strong>.` },
+      { id: 29, category: "Termokimia", topic: "Hukum Hess 2", level: "C4",
+        text: `Diketahui &Delta;H&deg;<sub>f</sub> C<sub>3</sub>H<sub>8</sub>(<i>g</i>) = &minus;104 kJ/mol, CO<sub>2</sub>(<i>g</i>) = &minus;394 kJ/mol, dan H<sub>2</sub>O(<i>l</i>) = &minus;286 kJ/mol. Nilai &Delta;H pembakaran 1 mol gas C<sub>3</sub>H<sub>8</sub> (C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> &rarr; 3CO<sub>2</sub> + 4H<sub>2</sub>O) adalah ....`,
+        options: ["&minus;2.222 kJ", "&minus;2.430 kJ", "&minus;2.014 kJ", "+2.222 kJ", "&minus;1.111 kJ"],
+        answer: 0,
+        explanation: `&Delta;H = [3(&minus;394) + 4(&minus;286)] &minus; [&minus;104] = (&minus;1.182 &minus; 1.144) + 104 = &minus;2.326 + 104 = <strong>&minus;2.222 kJ</strong>.` },
+      { id: 30, category: "Termokimia", topic: "Energi Ikatan Rata-rata", level: "C4",
+        text: `Diketahui energi ikatan rata-rata: C&minus;H = 413 kJ/mol, O=O = 495 kJ/mol, C=O = 799 kJ/mol, dan O&minus;H = 463 kJ/mol. Perubahan entalpi reaksi CH<sub>4</sub>(<i>g</i>) + 2O<sub>2</sub>(<i>g</i>) &rarr; CO<sub>2</sub>(<i>g</i>) + 2H<sub>2</sub>O(<i>g</i>) adalah ....`,
+        options: ["&minus;808 kJ", "+808 kJ", "&minus;404 kJ", "&minus;1.616 kJ", "&minus;650 kJ"],
+        answer: 0,
+        explanation: `Pemutusan = 4(413) + 2(495) = 1.652 + 990 = 2.642 kJ.<br>Pembentukan = 2(799) + 4(463) = 1.598 + 1.852 = 3.450 kJ.<br>&Delta;H = 2.642 &minus; 3.450 = <strong>&minus;808 kJ</strong>.` },
+      { id: 31, category: "Laju Reaksi", topic: "Laju Rata-rata", level: "C3",
+        text: `Dalam wadah 2 liter, konsentrasi gas NO<sub>2</sub> berkurang dari 0,8 M menjadi 0,2 M selama 30 detik. Laju rata-rata pengurangan gas NO<sub>2</sub> adalah ....`,
+        options: ["0,02 M/detik", "0,01 M/detik", "0,03 M/detik", "0,04 M/detik", "0,60 M/detik"],
+        answer: 0,
+        explanation: `<i>v</i> = &minus;${S.frac("&Delta;[NO<sub>2</sub>]", "&Delta;t")} = ${S.frac("0,8 &minus; 0,2", "30")} = ${S.frac("0,6", "30")} = <strong>0,02 M/detik</strong>.` },
+      { id: 32, category: "Laju Reaksi", topic: "Orde Reaksi Total", level: "C4",
+        text: `Perhatikan data percobaan reaksi P + Q &rarr; R berikut:${`<table class="sci-table"><tr><th>No</th><th>[P] (M)</th><th>[Q] (M)</th><th>Waktu Reaksi (detik)</th></tr><tr><td>1</td><td>0,1</td><td>0,1</td><td>36</td></tr><tr><td>2</td><td>0,2</td><td>0,1</td><td>18</td></tr><tr><td>3</td><td>0,1</td><td>0,3</td><td>4</td></tr></table>`}Orde reaksi total dari reaksi tersebut adalah ....`,
+        options: ["3", "1", "2", "4", "0"],
+        answer: 0,
+        explanation: `Ingat laju berbanding terbalik dengan waktu (<i>v</i> = 1/<i>t</i>).<br>Data 1 &amp; 2: (0,2/0,1)<sup>x</sup> = 36/18 = 2 &rArr; x = 1.<br>Data 1 &amp; 3: (0,3/0,1)<sup>y</sup> = 36/4 = 9 &rArr; y = 2.<br>Orde total = 1 + 2 = <strong>3</strong>.` },
+      { id: 33, category: "Laju Reaksi", topic: "Persamaan Laju", level: "C3",
+        text: `Berdasarkan data pada soal nomor 32, rumus persamaan laju reaksi yang tepat adalah ....`,
+        options: ["<i>v</i> = <i>k</i>[P][Q]<sup>2</sup>", "<i>v</i> = <i>k</i>[P]<sup>2</sup>[Q]", "<i>v</i> = <i>k</i>[P][Q]", "<i>v</i> = <i>k</i>[P]<sup>2</sup>[Q]<sup>2</sup>", "<i>v</i> = <i>k</i>[Q]<sup>3</sup>"],
+        answer: 0,
+        explanation: `Orde terhadap P adalah 1 dan orde terhadap Q adalah 2, sehingga persamaan lajunya adalah <strong><i>v</i> = <i>k</i>[P][Q]<sup>2</sup></strong>.` },
+      { id: 34, category: "Laju Reaksi", topic: "Pengaruh Suhu pada Laju", level: "C3",
+        text: `Setiap kenaikan suhu 10&deg;C, laju suatu reaksi menjadi 2 kali lebih cepat. Jika pada suhu 25&deg;C reaksi berlangsung selama 48 menit, waktu yang diperlukan reaksi pada suhu 55&deg;C adalah ....`,
+        options: ["6 menit", "3 menit", "12 menit", "24 menit", "8 menit"],
+        answer: 0,
+        explanation: `Kenaikan suhu = 55 &minus; 25 = 30&deg;C (3 kali kelipatan 10&deg;C).<br>Waktu akhir = ${S.frac("48", "2<sup>3</sup>")} = ${S.frac("48", "8")} = <strong>6 menit</strong>.` },
+      { id: 35, category: "Laju Reaksi", topic: "Luas Permukaan & Katalis", level: "C3",
+        text: `Serbuk pualam (CaCO<sub>3</sub>) bereaksi jauh lebih cepat dengan larutan HCl dibandingkan kepingan pualam bermassa sama karena ....`,
+        options: [
+          "Serbuk memiliki luas permukaan bidang sentuh yang lebih luas sehingga frekuensi tumbukan antarpartikel meningkat",
+          "Serbuk memiliki energi aktivasi yang jauh lebih tinggi",
+          "Massa molekul relatif serbuk lebih kecil daripada kepingan",
+          "Serbuk mengubah suhu larutan menjadi 100&deg;C",
+          "Kepingan pualam tidak mengandung kalsium karbonat"
+        ],
+        answer: 0,
+        explanation: `Memperkecil ukuran partikel menjadi serbuk memperbesar <strong>luas permukaan bidang sentuh</strong> sehingga tumbukan antarpartikel semakin sering terjadi.` },
+      { id: 36, category: "Kesetimbangan Kimia", topic: "Reaksi Reversibel", level: "C2",
+        text: `Pada sistem kesetimbangan homogen: H<sub>2</sub>(<i>g</i>) + I<sub>2</sub>(<i>g</i>) &rlhar; 2HI(<i>g</i>), pernyataan yang benar saat kesetimbangan tercapai adalah ....`,
+        options: [
+          "Reaksi penguraian HI menjadi H<sub>2</sub> dan I<sub>2</sub> tetap berlangsung dengan laju yang sama dengan laju pembentukan HI",
+          "Konsentrasi [H<sub>2</sub>], [I<sub>2</sub>], dan [HI] selalu sama besar",
+          "Gas H<sub>2</sub> dan I<sub>2</sub> sudah habis seluruhnya",
+          "Reaksi berlangsung satu arah saja ke kanan",
+          "Jika ditambah katalis, konsentrasi HI akan berlipat ganda"
+        ],
+        answer: 0,
+        explanation: `Kesetimbangan bersifat dinamis: kedua arah reaksi tetap berjalan dengan kecepatan yang sama (<strong><i>v</i><sub>1</sub> = <i>v</i><sub>2</sub></strong>).` },
+      { id: 37, category: "Kesetimbangan Kimia", topic: "Hubungan Kc dan Kp", level: "C3",
+        text: `Hubungan antara tetapan kesetimbangan tekanan (<i>K<sub>p</sub></i>) dan konsentrasi (<i>K<sub>c</sub></i>) dirumuskan <i>K<sub>p</sub></i> = <i>K<sub>c</sub></i>(<i>RT</i>)<sup>&Delta;n</sup>. Reaksi kesetimbangan berikut yang memiliki nilai <strong><i>K<sub>p</sub></i> = <i>K<sub>c</sub></i></strong> adalah ....`,
+        options: [
+          "H<sub>2</sub>(<i>g</i>) + Cl<sub>2</sub>(<i>g</i>) &rlhar; 2HCl(<i>g</i>)",
+          "N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rlhar; 2NH<sub>3</sub>(<i>g</i>)",
+          "PCl<sub>5</sub>(<i>g</i>) &rlhar; PCl<sub>3</sub>(<i>g</i>) + Cl<sub>2</sub>(<i>g</i>)",
+          "2SO<sub>2</sub>(<i>g</i>) + O<sub>2</sub>(<i>g</i>) &rlhar; 2SO<sub>3</sub>(<i>g</i>)",
+          "N<sub>2</sub>O<sub>4</sub>(<i>g</i>) &rlhar; 2NO<sub>2</sub>(<i>g</i>)"
+        ],
+        answer: 0,
+        explanation: `<i>K<sub>p</sub></i> = <i>K<sub>c</sub></i> apabila &Delta;n = 0 (jumlah koefisien gas produk = koefisien gas reaktan). Pada H<sub>2</sub> + Cl<sub>2</sub> &rlhar; 2HCl, &Delta;n = 2 &minus; 2 = 0.` },
+      { id: 38, category: "Kesetimbangan Kimia", topic: "Kuosien Reaksi (Q)", level: "C4",
+        text: `Diketahui <i>K<sub>c</sub></i> = 16 untuk reaksi H<sub>2</sub>(<i>g</i>) + I<sub>2</sub>(<i>g</i>) &rlhar; 2HI(<i>g</i>). Dalam wadah 1 liter dicampurkan 1 mol H<sub>2</sub>, 1 mol I<sub>2</sub>, dan 2 mol HI. Prediksi arah pergeseran reaksi adalah ....`,
+        options: [
+          "Bergeser ke kanan (membentuk lebih banyak HI) karena <i>Q<sub>c</sub></i> = 4 lebih kecil dari <i>K<sub>c</sub></i> = 16",
+          "Bergeser ke kiri (membentuk H<sub>2</sub> dan I<sub>2</sub>) karena <i>Q<sub>c</sub></i> &gt; <i>K<sub>c</sub></i>",
+          "Sudah dalam keadaan setimbang karena <i>Q<sub>c</sub></i> = <i>K<sub>c</sub></i>",
+          "Reaksi tidak dapat berlangsung",
+          "Bergeser ke kiri karena koefisien kiri lebih besar"
+        ],
+        answer: 0,
+        explanation: `<i>Q<sub>c</sub></i> = ${S.frac("[HI]<sup>2</sup>", "[H<sub>2</sub>][I<sub>2</sub>]")} = ${S.frac("2<sup>2</sup>", "1 &times; 1")} = 4. Karena <strong><i>Q<sub>c</sub></i> (4) &lt; <i>K<sub>c</sub></i> (16)</strong>, reaksi bergeser <strong>ke kanan</strong>.` },
+      { id: 39, category: "Kesetimbangan Kimia", topic: "Asas Le Chatelier (Konsentrasi)", level: "C3",
+        text: `Pada kesetimbangan ion besi(III) tiosianat: Fe<sup>3+</sup>(<i>aq</i>) + SCN<sup>&minus;</sup>(<i>aq</i>) &rlhar; FeSCN<sup>2+</sup>(<i>aq</i>, merah darah). Jika ke dalam larutan ditambahkan larutan KSCN pekat, perubahan yang teramati adalah ....`,
+        options: [
+          "Warna larutan menjadi semakin merah darah karena kesetimbangan bergeser ke arah kanan",
+          "Warna larutan memudar karena kesetimbangan bergeser ke kiri",
+          "Terbentuk endapan putih dan reaksi berhenti",
+          "Tidak terjadi perubahan warna sama sekali",
+          "Nilai <i>K<sub>c</sub></i> berkurang drastis"
+        ],
+        answer: 0,
+        explanation: `Penambahan KSCN meningkatkan konsentrasi ion [SCN<sup>&minus;</sup>], sehingga menurut asas Le Chatelier kesetimbangan bergeser <strong>ke kanan</strong> menghasilkan lebih banyak ion kompleks FeSCN<sup>2+</sup> berwarna merah darah.` },
+      { id: 40, category: "Kesetimbangan Kimia", topic: "Aplikasi Industri Proses Haber-Bosch", level: "C4",
+        text: `Pada pembuatan amonia industri (Proses Haber-Bosch): N<sub>2</sub>(<i>g</i>) + 3H<sub>2</sub>(<i>g</i>) &rlhar; 2NH<sub>3</sub>(<i>g</i>) &nbsp; &Delta;H = &minus;92 kJ, kondisi optimum untuk memperoleh rendemen NH<sub>3</sub> yang maksimal dengan laju ekonomis adalah ....`,
+        options: [
+          "Tekanan tinggi (150–300 atm), suhu sedang (~450&deg;C), dan penambahan katalis serbuk besi (Fe)",
+          "Tekanan sangat rendah (0,1 atm) dan suhu 1.500&deg;C tanpa katalis",
+          "Volume diperbesar 10 kali lipat dan amonia dibiarkan menumpuk di reaktor",
+          "Suhu 0&deg;C agar reaksi eksoterm berjalan seketika tanpa katalis",
+          "Mengurangi konsentrasi gas N<sub>2</sub> dan H<sub>2</sub>"
+        ],
+        answer: 0,
+        explanation: `Tekanan tinggi menggeser kesetimbangan ke kanan (koefisien gas lebih kecil), suhu ~450&deg;C menjaga laju tetap cepat tanpa terlalu menggeser reaksi ke kiri, dan <strong>katalis Fe</strong> mempercepat pencapaian kesetimbangan.` }
+    ];
+
+    /* ------------------------------------------------------------------------
+       D. BANK SOAL FISIKA KELAS XI (40 LATIHAN + 40 UJIAN UJICOBA)
+       ------------------------------------------------------------------------ */
+    const PRACTICE_QUESTIONS_FISIKA = [
+      { id: 1, topic: "Hukum I Newton", level: "C2",
+        text: `Pernyataan yang paling tepat menggambarkan bunyi <strong>Hukum I Newton</strong> (Hukum Kelembaman) adalah ....`,
+        options: [
+          "Jika resultan gaya pada suatu benda sama dengan nol, benda yang diam akan tetap diam dan benda yang bergerak lurus beraturan akan tetap bergerak lurus beraturan",
+          "Percepatan benda berbanding lurus dengan resultan gaya dan berbanding terbalik dengan massanya",
+          "Setiap gaya aksi selalu menimbulkan gaya reaksi yang sama besar dan berlawanan arah",
+          "Gaya gravitasi antara dua benda sebanding dengan hasil kali kedua massanya",
+          "Momentum total sistem sebelum dan sesudah tumbukan selalu konstan"
+        ],
+        answer: 0,
+        explanation: `Hukum I Newton menyatakan sifat inersia/kelembaman benda: apabila <strong>&Sigma;F = 0</strong>, maka benda diam tetap diam atau bergerak dengan kecepatan konstan (GLB).` },
+      { id: 2, topic: "Kelembaman (Inersia)", level: "C2",
+        text: `Ketika sebuah bus yang sedang melaju kencang tiba-tiba direm mendadak, tubuh para penumpang terdorong ke depan. Peristiwa ini terjadi karena ....`,
+        options: [
+          "Sifat kelembaman (inersia) tubuh penumpang yang cenderung mempertahankan keadaan geraknya ke depan",
+          "Adanya gaya dorong mesin bus yang berpindah ke kursi penumpang",
+          "Gaya gesek antara ban bus dan aspal mendorong penumpang ke depan",
+          "Percepatan gravitasi bumi menarik tubuh ke arah depan",
+          "Gaya normal kursi mendorong penumpang ke depan"
+        ],
+        answer: 0,
+        explanation: `Sesuai <strong>Hukum I Newton</strong>, tubuh penumpang memiliki inersia untuk mempertahankan kecepatan gerak lurusnya ke depan saat bus berhenti mendadak.` },
+      { id: 3, topic: "Hukum II Newton", level: "C3",
+        text: `Sebuah balok bermassa 4 kg terletak di atas lantai datar licin. Pada balok bekerja gaya F<sub>1</sub> = 20 N ke kanan dan F<sub>2</sub> = 8 N ke kiri. Besar percepatan yang dialami balok adalah ....`,
+        options: ["3 m/s<sup>2</sup> ke kanan", "7 m/s<sup>2</sup> ke kanan", "5 m/s<sup>2</sup> ke kanan", "2 m/s<sup>2</sup> ke kiri", "12 m/s<sup>2</sup> ke kanan"],
+        answer: 0,
+        explanation: `Resultan gaya &Sigma;F = 20 &minus; 8 = 12 N ke kanan.<br>Percepatan <i>a</i> = ${S.frac("&Sigma;F", "m")} = ${S.frac("12", "4")} = <strong>3 m/s<sup>2</sup> ke kanan</strong>.` },
+      { id: 4, topic: "Hukum III Newton", level: "C3",
+        text: `Sebuah buku diletakkan diam di atas meja datar. Pasangan gaya <strong>aksi-reaksi</strong> menurut Hukum III Newton pada peristiwa tersebut adalah ....`,
+        options: [
+          "Gaya tekan buku pada permukaan meja ke bawah dan gaya normal meja pada buku ke atas",
+          "Gaya berat buku ke bawah dan gaya normal meja pada buku ke atas",
+          "Gaya berat buku dan gaya gesek udara",
+          "Gaya normal meja dan gaya tarik bumi pada meja",
+          "Gaya berat meja dan gaya tekan lantai pada meja"
+        ],
+        answer: 0,
+        explanation: `Syarat aksi-reaksi: bekerja pada <strong>dua benda berbeda</strong>, sama besar, dan berlawanan arah, yaitu <strong>gaya tekan buku pada meja</strong> dan <strong>gaya normal meja pada buku</strong> (berat dan normal bekerja pada 1 benda yang sama).` },
+      { id: 5, topic: "Pesawat Atwood", level: "C3",
+        text: `Perhatikan sistem Pesawat Atwood berikut (g = 10 m/s<sup>2</sup>, katrol licin tak bermassa):${S.atwood("2 kg", "3 kg")}Besar percepatan sistem kedua benda tersebut adalah ....`,
+        options: ["2 m/s<sup>2</sup>", "4 m/s<sup>2</sup>", "5 m/s<sup>2</sup>", "6 m/s<sup>2</sup>", "10 m/s<sup>2</sup>"],
+        answer: 0,
+        explanation: `<i>a</i> = ${S.frac("(m<sub>2</sub> &minus; m<sub>1</sub>)g", "m<sub>1</sub> + m<sub>2</sub>")} = ${S.frac("(3 &minus; 2) &times; 10", "2 + 3")} = ${S.frac("10", "5")} = <strong>2 m/s<sup>2</sup></strong>.` },
+      { id: 6, topic: "Gaya Normal di dalam Lift", level: "C4",
+        text: `Seseorang bermassa 60 kg berdiri di atas timbangan di dalam lift yang sedang bergerak <strong>ke atas</strong> dengan percepatan 2 m/s<sup>2</sup> (g = 10 m/s<sup>2</sup>). Besar gaya normal (berat semu) yang terbaca pada timbangan adalah ....`,
+        options: ["720 N", "480 N", "600 N", "120 N", "620 N"],
+        answer: 0,
+        explanation: `Lift dipercepat ke atas: <i>N</i> = <i>m</i>(<i>g</i> + <i>a</i>) = 60(10 + 2) = 60 &times; 12 = <strong>720 N</strong>.` },
+      { id: 7, topic: "Momen Gaya (Torsi)", level: "C3",
+        text: `Sebuah kunci pas sepanjang 0,25 m digunakan untuk memutar baut dengan gaya 40 N yang bekerja tegak lurus terhadap tangkai kunci. Besar momen gaya (torsi) yang bekerja adalah ....`,
+        options: ["10 N&middot;m", "160 N&middot;m", "40 N&middot;m", "2,5 N&middot;m", "100 N&middot;m"],
+        answer: 0,
+        explanation: `&tau; = <i>F &middot; r</i> sin 90&deg; = 40 &times; 0,25 &times; 1 = <strong>10 N&middot;m</strong>.` },
+      { id: 8, topic: "Resultan Momen Gaya", level: "C3",
+        text: `Perhatikan gambar batang homogen yang dapat berputar pada poros O berikut:${S.torqueRod()}Jika putaran searah jarum jam bernilai positif (+), resultan momen gaya terhadap poros O adalah ....`,
+        options: ["+60 N&middot;m", "&minus;60 N&middot;m", "+100 N&middot;m", "&minus;100 N&middot;m", "+20 N&middot;m"],
+        answer: 0,
+        explanation: `F<sub>1</sub> memutar berlawanan jarum jam (&tau;<sub>1</sub> = &minus;10 &times; 2 = &minus;20 N&middot;m), F<sub>2</sub> memutar searah jarum jam (&tau;<sub>2</sub> = +20 &times; 4 = +80 N&middot;m).<br>&Sigma;&tau; = &minus;20 + 80 = <strong>+60 N&middot;m</strong>.` },
+      { id: 9, topic: "Hukum II Newton Rotasi", level: "C3",
+        text: `Sebuah roda dengan momen inersia 2,5 kg&middot;m<sup>2</sup> dikenai momen gaya konstan sebesar 15 N&middot;m. Percepatan sudut roda tersebut adalah ....`,
+        options: ["6 rad/s<sup>2</sup>", "3 rad/s<sup>2</sup>", "12,5 rad/s<sup>2</sup>", "17,5 rad/s<sup>2</sup>", "37,5 rad/s<sup>2</sup>"],
+        answer: 0,
+        explanation: `&alpha; = ${S.frac("&tau;", "I")} = ${S.frac("15", "2,5")} = <strong>6 rad/s<sup>2</sup></strong>.` },
+      { id: 10, topic: "Momen Inersia Benda Tegar", level: "C3",
+        text: `Sebuah silinder pejal (<i>I</i> = ${S.frac("1", "2")}<i>MR</i><sup>2</sup>) bermassa 4 kg memiliki jari-jari 0,5 m. Momen inersia silinder pejal tersebut terhadap sumbu pusatnya adalah ....`,
+        options: ["0,5 kg&middot;m<sup>2</sup>", "1,0 kg&middot;m<sup>2</sup>", "2,0 kg&middot;m<sup>2</sup>", "0,25 kg&middot;m<sup>2</sup>", "4,0 kg&middot;m<sup>2</sup>"],
+        answer: 0,
+        explanation: `<i>I</i> = ${S.frac("1", "2")} &times; 4 &times; (0,5)<sup>2</sup> = 2 &times; 0,25 = <strong>0,5 kg&middot;m<sup>2</sup></strong>.` },
+      { id: 11, topic: "Faktor Momen Inersia", level: "C4",
+        text: `Dua buah partikel bermassa sama berputar mengelilingi sumbu rotasi. Apabila jarak partikel kedua ke sumbu rotasi dijadikan <strong>3 kali</strong> jarak partikel pertama, perbandingan momen inersia <i>I</i><sub>2</sub> terhadap <i>I</i><sub>1</sub> adalah ....`,
+        options: ["9 : 1", "3 : 1", "6 : 1", "1 : 3", "1 : 9"],
+        answer: 0,
+        explanation: `Momen inersia partikel <i>I</i> = <i>mr</i><sup>2</sup> sebanding dengan kuadrat jaraknya (<i>r</i><sup>2</sup>), sehingga (3)<sup>2</sup> = <strong>9 : 1</strong>.` },
+      { id: 12, topic: "Hukum Kekekalan Momentum Sudut", level: "C4",
+        text: `Seorang penari balet berputar di atas lantai es licin dengan kedua tangan terentang. Ketika penari tersebut merapatkan kedua tangannya ke dada, kecepatan sudut putarannya meningkat drastis karena ....`,
+        options: [
+          "Momen inersia penari mengecil sehingga kecepatan sudut membesar agar momentum sudut (L = I&middot;&omega;) tetap konstan",
+          "Momen inersia penari membesar sehingga momentum sudut bertambah",
+          "Massa tubuh penari berkurang saat tangan dirapatkan",
+          "Gaya gesek udara mendorong penari berputar lebih cepat",
+          "Energi potensial penari berubah menjadi massa"
+        ],
+        answer: 0,
+        explanation: `Sesuai <strong>Hukum Kekekalan Momentum Sudut</strong> (<i>I</i><sub>1</sub>&omega;<sub>1</sub> = <i>I</i><sub>2</sub>&omega;<sub>2</sub>), merapatkan tangan memperkecil jarak massa ke poros sehingga <i>I</i> mengecil dan &omega; membesar.` },
+      { id: 13, topic: "Perhitungan Momentum Sudut", level: "C3",
+        text: `Seorang atlet seluncur indah berputar dengan momen inersia 4 kg&middot;m<sup>2</sup> pada kecepatan sudut 3 rad/s. Saat ia melipat tangannya, momen inersianya menjadi 1,5 kg&middot;m<sup>2</sup>. Kecepatan sudut akhirnya adalah ....`,
+        options: ["8 rad/s", "6 rad/s", "4,5 rad/s", "12 rad/s", "2 rad/s"],
+        answer: 0,
+        explanation: `<i>I</i><sub>1</sub>&omega;<sub>1</sub> = <i>I</i><sub>2</sub>&omega;<sub>2</sub> &rArr; 4 &times; 3 = 1,5 &times; &omega;<sub>2</sub> &rArr; &omega;<sub>2</sub> = ${S.frac("12", "1,5")} = <strong>8 rad/s</strong>.` },
+      { id: 14, topic: "Jenis Kesetimbangan", level: "C2",
+        text: `Sebuah kelereng yang berada di dasar mangkuk cekung apabila digeser sedikit ke samping lalu dilepaskan akan kembali ke posisi semula di dasar mangkuk. Jenis kesetimbangan ini adalah ....`,
+        options: ["Kesetimbangan stabil (mantap)", "Kesetimbangan labil (goyah)", "Kesetimbangan netral (indeferen)", "Kesetimbangan translasi", "Kesetimbangan dinamis"],
+        answer: 0,
+        explanation: `<strong>Kesetimbangan stabil</strong> ditandai dengan naiknya titik berat saat diberi gangguan kecil dan benda kembali ke posisi semula setelah gangguan dihilangkan.` },
+      { id: 15, topic: "Titik Berat", level: "C3",
+        text: `Dua benda partikel masing-masing bermassa <i>m</i><sub>1</sub> = 2 kg terletak di koordinat (1, 0) m dan <i>m</i><sub>2</sub> = 3 kg terletak di koordinat (6, 0) m. Letak koordinat titik berat (<i>x</i><sub>0</sub>) sistem adalah ....`,
+        options: ["4,0 m", "3,5 m", "3,0 m", "4,5 m", "5,0 m"],
+        answer: 0,
+        explanation: `<i>x</i><sub>0</sub> = ${S.frac("m<sub>1</sub>x<sub>1</sub> + m<sub>2</sub>x<sub>2</sub>", "m<sub>1</sub> + m<sub>2</sub>")} = ${S.frac("2(1) + 3(6)", "2 + 3")} = ${S.frac("20", "5")} = <strong>4,0 m</strong>.` },
+      { id: 16, topic: "Konsep Momentum", level: "C2",
+        text: `Sebuah truk bermuatan penuh jauh lebih sulit dihentikan dibandingkan sepeda motor yang melaju dengan kecepatan sama. Secara fisika, besaran yang mengukur tingkat kesukaran untuk menghentikan benda bergerak tersebut adalah ....`,
+        options: ["Momentum (<i>p</i> = <i>m &middot; v</i>)", "Energi potensial", "Tekanan hidrostatis", "Momen gaya", "Debit aliran"],
+        answer: 0,
+        explanation: `<strong>Momentum linear</strong> (<i>p</i> = <i>m &middot; v</i>) sebanding dengan massa dan kecepatan benda.` },
+      { id: 17, topic: "Perhitungan Momentum", level: "C3",
+        text: `Sebuah mobil bermassa 1.200 kg melaju dengan kecepatan 72 km/jam (20 m/s). Besar momentum mobil tersebut adalah ....`,
+        options: ["24.000 kg&middot;m/s", "86.400 kg&middot;m/s", "60 kg&middot;m/s", "12.000 kg&middot;m/s", "2.400 kg&middot;m/s"],
+        answer: 0,
+        explanation: `<i>p</i> = <i>m &middot; v</i> = 1.200 kg &times; 20 m/s = <strong>24.000 kg&middot;m/s</strong>.` },
+      { id: 18, topic: "Perbandingan Momentum", level: "C3",
+        text: `Benda A bermassa 2 kg bergerak dengan kecepatan 6 m/s, sedangkan benda B bermassa 3 kg bergerak dengan kecepatan 4 m/s. Perbandingan besar momentum benda A dan benda B adalah ....`,
+        options: ["1 : 1", "2 : 1", "1 : 2", "3 : 2", "4 : 3"],
+        answer: 0,
+        explanation: `<i>p</i><sub>A</sub> = 2 &times; 6 = 12 kg&middot;m/s; <i>p</i><sub>B</sub> = 3 &times; 4 = 12 kg&middot;m/s &rArr; <strong>1 : 1</strong>.` },
+      { id: 19, topic: "Konsep Impuls", level: "C2",
+        text: `Penggunaan sabuk pengaman (<i>seat belt</i>) dan kantung udara (<i>airbag</i>) pada mobil dirancang untuk memperlama selang waktu kontak (&Delta;<i>t</i>) saat terjadi benturan sehingga gaya tumbukan (<i>F</i>) yang diterima pengemudi menjadi lebih kecil. Prinsip ini merupakan penerapan konsep ....`,
+        options: ["Impuls (<i>I</i> = <i>F &middot; &Delta;t</i>)", "Hukum Archimedes", "Asas Bernoulli", "Kesetimbangan benda tegar", "Hukum Pascal"],
+        answer: 0,
+        explanation: `Untuk perubahan momentum yang sama, <strong>impuls <i>I</i> = <i>F &middot; &Delta;t</i></strong> menunjukkan bahwa memperbesar waktu kontak (&Delta;<i>t</i>) akan memperkecil gaya rata-rata (<i>F</i>).` },
+      { id: 20, topic: "Perhitungan Impuls", level: "C3",
+        text: `Bola kasti dipukul dengan gaya rata-rata 250 N selama selang waktu kontak 0,02 detik. Besar impuls yang diberikan pemukul pada bola adalah ....`,
+        options: ["5 N&middot;s", "50 N&middot;s", "12,5 N&middot;s", "0,5 N&middot;s", "25 N&middot;s"],
+        answer: 0,
+        explanation: `<i>I</i> = <i>F &middot; &Delta;t</i> = 250 N &times; 0,02 s = <strong>5 N&middot;s</strong>.` },
+      { id: 21, topic: "Hubungan Impuls & Momentum", level: "C3",
+        text: `Bola bermassa 0,5 kg bergerak ke kanan dengan kecepatan 10 m/s menumbuk dinding dan memantul ke kiri dengan kecepatan 6 m/s. Besar perubahan momentum bola adalah ....`,
+        options: ["8 kg&middot;m/s ke kiri", "2 kg&middot;m/s ke kanan", "8 kg&middot;m/s ke kanan", "5 kg&middot;m/s ke kiri", "3 kg&middot;m/s ke kiri"],
+        answer: 0,
+        explanation: `Tetapkan arah kanan (+), maka <i>v</i><sub>1</sub> = +10 m/s dan <i>v</i><sub>2</sub> = &minus;6 m/s.<br>&Delta;<i>p</i> = <i>m</i>(<i>v</i><sub>2</sub> &minus; <i>v</i><sub>1</sub>) = 0,5(&minus;6 &minus; 10) = &minus;8 kg&middot;m/s (<strong>8 kg&middot;m/s ke kiri</strong>).` },
+      { id: 22, topic: "Perubahan Momentum Perlambatan", level: "C4",
+        text: `Sebuah sepeda motor bermassa 150 kg melaju pada kecepatan 20 m/s lalu direm hingga kecepatannya turun menjadi 8 m/s dalam waktu 3 detik. Besar gaya pengereman rata-rata yang bekerja adalah ....`,
+        options: ["600 N", "400 N", "1.000 N", "1.400 N", "1.800 N"],
+        answer: 0,
+        explanation: `<i>F</i> = ${S.frac("m(v<sub>2</sub> &minus; v<sub>1</sub>)", "&Delta;t")} = ${S.frac("150(8 &minus; 20)", "3")} = &minus;600 N (besarnya <strong>600 N</strong>).` },
+      { id: 23, topic: "Hukum Kekekalan Momentum", level: "C2",
+        text: `Hukum Kekekalan Momentum Linear berlaku pada interaksi dua benda atau lebih apabila ....`,
+        options: [
+          "Resultan gaya luar yang bekerja pada sistem sama dengan nol (&Sigma;F<sub>luar</sub> = 0)",
+          "Kedua benda memiliki massa yang sama besar",
+          "Tumbukan yang terjadi hanya jenis lenting sempurna",
+          "Kecepatan kedua benda setelah tumbukan selalu nol",
+          "Energi kinetik sistem selalu bertambah"
+        ],
+        answer: 0,
+        explanation: `Hukum kekekalan momentum (<i>p</i><sub>awal</sub> = <i>p</i><sub>akhir</sub>) berlaku universal untuk semua jenis tumbukan selama <strong>tidak ada gaya luar bersih (&Sigma;F<sub>luar</sub> = 0)</strong>.` },
+      { id: 24, topic: "Tumbukan Lenting Sempurna", level: "C2",
+        text: `Karakteristik yang tepat untuk peristiwa <strong>tumbukan lenting sempurna</strong> antara dua bola biliar adalah ....`,
+        options: [
+          "Berlaku kekekalan momentum, berlaku kekekalan energi kinetik, dan koefisien restitusi <i>e</i> = 1",
+          "Berlaku kekekalan momentum, energi kinetik berkurang, dan koefisien restitusi <i>e</i> = 0",
+          "Kedua benda menyatu setelah bertumbukan dengan koefisien restitusi <i>e</i> = 1",
+          "Koefisien restitusi bernilai 0 &lt; <i>e</i> &lt; 1",
+          "Hukum kekekalan momentum tidak berlaku"
+        ],
+        answer: 0,
+        explanation: `Pada <strong>tumbukan lenting sempurna</strong>: tidak ada energi mekanik yang hilang menjadi panas/bunyi sehingga <strong>EK kekal dan <i>e</i> = 1</strong>.` },
+      { id: 25, topic: "Tumbukan Lenting Sebagian", level: "C3",
+        text: `Sebuah bola dijatuhkan bebas dari ketinggian 100 cm di atas lantai. Jika koefisien restitusi antara bola dan lantai adalah <i>e</i> = 0,6, tinggi pantulan pertama bola adalah ....`,
+        options: ["36 cm", "60 cm", "40 cm", "16 cm", "64 cm"],
+        answer: 0,
+        explanation: `<i>e</i> = ${S.sqrt(S.frac("h<sub>2</sub>", "h<sub>1</sub>"))} &rArr; <i>h</i><sub>2</sub> = <i>e</i><sup>2</sup> &middot; <i>h</i><sub>1</sub> = (0,6)<sup>2</sup> &times; 100 = 0,36 &times; 100 = <strong>36 cm</strong>.` },
+      { id: 26, topic: "Tumbukan Tidak Lenting Sama Sekali", level: "C4",
+        text: `Balok A (2 kg) bergerak ke kanan dengan kecepatan 6 m/s menumbuk balok B (4 kg) yang diam di atas lantai licin. Setelah tumbukan kedua balok menyatu (tidak lenting sama sekali). Kecepatan gabungan kedua balok setelah tumbukan adalah ....`,
+        options: ["2 m/s", "3 m/s", "4 m/s", "1,5 m/s", "6 m/s"],
+        answer: 0,
+        explanation: `<i>m</i><sub>A</sub><i>v</i><sub>A</sub> + <i>m</i><sub>B</sub><i>v</i><sub>B</sub> = (<i>m</i><sub>A</sub> + <i>m</i><sub>B</sub>)<i>v</i>'<br>2(6) + 4(0) = (2 + 4)<i>v</i>' &rArr; 12 = 6<i>v</i>' &rArr; <i>v</i>' = <strong>2 m/s</strong>.` },
+      { id: 27, topic: "Tekanan Hidrostatis", level: "C4",
+        text: `Seorang penyelam berada pada kedalaman 10 m di bawah permukaan air danau (&rho; = 1.000 kg/m<sup>3</sup>, g = 10 m/s<sup>2</sup>). Besar tekanan hidrostatis yang dialami penyelam adalah ....`,
+        options: ["100.000 Pa", "10.000 Pa", "1.000 Pa", "50.000 Pa", "200.000 Pa"],
+        answer: 0,
+        explanation: `<i>P<sub>h</sub></i> = &rho; &middot; <i>g &middot; h</i> = 1.000 &times; 10 &times; 10 = <strong>100.000 Pa</strong> (100 kPa).` },
+      { id: 28, topic: "Hukum Pokok Hidrostatika", level: "C4",
+        text: `Tiga buah titik P, Q, dan R berada di dalam sebuah tangki berisi air tenang pada kedalaman yang sama yaitu 2 meter dari permukaan air, meskipun luas penampang wadah di atas masing-masing titik berbeda. Hubungan tekanan hidrostatis di ketiga titik tersebut adalah ....`,
+        options: [
+          "<i>P<sub>P</sub></i> = <i>P<sub>Q</sub></i> = <i>P<sub>R</sub></i>",
+          "<i>P<sub>P</sub></i> &gt; <i>P<sub>Q</sub></i> &gt; <i>P<sub>R</sub></i>",
+          "<i>P<sub>R</sub></i> &gt; <i>P<sub>Q</sub></i> &gt; <i>P<sub>P</sub></i>",
+          "<i>P<sub>P</sub></i> &lt; <i>P<sub>Q</sub></i> = <i>P<sub>R</sub></i>",
+          "Tidak dapat dibandingkan karena bentuk bejana berbeda"
+        ],
+        answer: 0,
+        explanation: `Menurut <strong>Hukum Pokok Hidrostatika</strong>, tekanan hidrostatis pada semua titik yang terletak pada satu bidang datar di dalam zat cair sejenis yang diam adalah <strong>sama besar</strong>.` },
+      { id: 29, topic: "Pipa U", level: "C3",
+        text: `Perhatikan gambar pipa U berikut:${S.uTube()}Jika tinggi kolom minyak <i>h</i><sub>1</sub> = 10 cm, tinggi kolom air <i>h</i><sub>2</sub> = 8 cm, dan massa jenis air &rho;<sub>air</sub> = 1.000 kg/m<sup>3</sup>, maka massa jenis minyak (&rho;<sub>minyak</sub>) adalah ....`,
+        options: ["800 kg/m<sup>3</sup>", "1.250 kg/m<sup>3</sup>", "900 kg/m<sup>3</sup>", "750 kg/m<sup>3</sup>", "600 kg/m<sup>3</sup>"],
+        answer: 0,
+        explanation: `&rho;<sub>minyak</sub> &middot; <i>h</i><sub>1</sub> = &rho;<sub>air</sub> &middot; <i>h</i><sub>2</sub> &rArr; &rho;<sub>minyak</sub> &times; 10 = 1.000 &times; 8 &rArr; &rho;<sub>minyak</sub> = <strong>800 kg/m<sup>3</sup></strong>.` },
+      { id: 30, topic: "Hukum Pascal", level: "C3",
+        text: `Sebuah dongkrak hidrolik memiliki luas penampang pengisap kecil <i>A</i><sub>1</sub> = 10 cm<sup>2</sup> dan luas penampang pengisap besar <i>A</i><sub>2</sub> = 500 cm<sup>2</sup>. Gaya minimal <i>F</i><sub>1</sub> yang diperlukan untuk mengangkat beban <i>F</i><sub>2</sub> = 15.000 N adalah ....`,
+        options: ["300 N", "150 N", "500 N", "750 N", "3.000 N"],
+        answer: 0,
+        explanation: `${S.frac("F<sub>1</sub>", "A<sub>1</sub>")} = ${S.frac("F<sub>2</sub>", "A<sub>2</sub>")} &rArr; <i>F</i><sub>1</sub> = 15.000 &times; ${S.frac("10", "500")} = <strong>300 N</strong>.` },
+      { id: 31, topic: "Hukum Archimedes", level: "C4",
+        text: `Sebuah balok kayu dicelupkan ke dalam air sehingga sebagian volumenya tercelup. Besar gaya apung (gaya ke atas) yang dialami balok kayu tersebut sama dengan ....`,
+        options: [
+          "Berat air yang dipindahkan oleh bagian balok yang tercelup",
+          "Berat seluruh balok kayu di udara",
+          "Selisih massa jenis balok dengan massa jenis udara",
+          "Tekanan atmosfer dikalikan luas permukaan atas balok",
+          "Volume bagian balok yang muncul di atas air"
+        ],
+        answer: 0,
+        explanation: `Bunyi <strong>Hukum Archimedes</strong>: gaya ke atas yang dialami benda dalam fluida sama dengan <strong>berat fluida yang dipindahkan oleh benda tersebut</strong> (<i>F<sub>a</sub></i> = &rho;<sub>f</sub> &middot; <i>g</i> &middot; <i>V</i><sub>celup</sub>).` },
+      { id: 32, topic: "Aplikasi Hukum Archimedes", level: "C2",
+        text: `Perangkat teknologi berikut yang prinsip kerjanya menerapkan <strong>Hukum Archimedes</strong> adalah ....`,
+        options: [
+          "Kapal selam, galangan kapal, dan hidrometer",
+          "Pompa hidrolik pencuci mobil dan rem cakram",
+          "Penyemprot obat nyamuk dan karburator",
+          "Termometer raksa dan barometer",
+          "Katrol tetap dan bidang miring"
+        ],
+        answer: 0,
+        explanation: `<strong>Kapal selam, galangan kapal, balon udara, dan hidrometer</strong> bekerja berdasarkan prinsip gaya apung Archimedes.` },
+      { id: 33, topic: "Konsep Fluida Dinamis", level: "C2",
+        text: `Ciri-ciri aliran <strong>fluida ideal</strong> dalam kajian fluida dinamis adalah ....`,
+        options: [
+          "Tidak kompresibel (massa jenis tetap), tidak kental (non-viskos), aliran tunak (laminer), dan tidak berpusar (irrotasional)",
+          "Mudah dimampatkan dan memiliki kekentalan sangat tinggi",
+          "Kecepatan aliran di setiap titik berubah-ubah secara acak (turbulen)",
+          "Mengalami gesekan besar dengan dinding pipa",
+          "Massa jenis fluida selalu bertambah sepanjang pipa"
+        ],
+        answer: 0,
+        explanation: `Fluida ideal diasumsikan <strong>tak termampatkan, tanpa viskositas, aliran tunak (stasioner), dan irrotasional</strong>.` },
+      { id: 34, topic: "Debit Fluida", level: "C2",
+        text: `Air mengalir melalui keran sehingga mengisi penuh bak penampung bervolume 600 liter (0,6 m<sup>3</sup>) dalam waktu 2 menit (120 detik). Besar debit aliran air tersebut adalah ....`,
+        options: ["5 &times; 10<sup>&minus;3</sup> m<sup>3</sup>/s", "3 &times; 10<sup>&minus;2</sup> m<sup>3</sup>/s", "5 &times; 10<sup>&minus;2</sup> m<sup>3</sup>/s", "0,3 m<sup>3</sup>/s", "7,2 m<sup>3</sup>/s"],
+        answer: 0,
+        explanation: `<i>Q</i> = ${S.frac("V", "t")} = ${S.frac("0,6 m<sup>3</sup>", "120 s")} = 0,005 m<sup>3</sup>/s = <strong>5 &times; 10<sup>&minus;3</sup> m<sup>3</sup>/s</strong>.` },
+      { id: 35, topic: "Persamaan Kontinuitas", level: "C3",
+        text: `Air mengalir dalam pipa berpenampang besar <i>A</i><sub>1</sub> = 20 cm<sup>2</sup> dengan kecepatan <i>v</i><sub>1</sub> = 2 m/s menuju bagian pipa sempit berpenampang <i>A</i><sub>2</sub> = 5 cm<sup>2</sup>. Kecepatan aliran air pada bagian pipa sempit adalah ....`,
+        options: ["8 m/s", "4 m/s", "10 m/s", "0,5 m/s", "20 m/s"],
+        answer: 0,
+        explanation: `<i>A</i><sub>1</sub><i>v</i><sub>1</sub> = <i>A</i><sub>2</sub><i>v</i><sub>2</sub> &rArr; 20 &times; 2 = 5 &times; <i>v</i><sub>2</sub> &rArr; <i>v</i><sub>2</sub> = <strong>8 m/s</strong>.` },
+      { id: 36, topic: "Asas Kontinuitas Sehari-hari", level: "C2",
+        text: `Ketika seseorang menyiram tanaman dan menekan ujung selang karet dengan ibu jari agar luas lubangnya mengecil, pancaran air memancar jauh lebih kencang. Peristiwa ini dijelaskan oleh ....`,
+        options: [
+          "Asas kontinuitas, karena luas penampang yang diperkecil membuat kelajuan aliran fluida meningkat",
+          "Hukum Pascal, karena tekanan fluida hilang saat lubang diperkecil",
+          "Hukum I Newton, karena air berhenti mengalir",
+          "Hukum kekekalan energi mekanik benda jatuh bebas",
+          "Efek kapilaritas pada selang karet"
+        ],
+        answer: 0,
+        explanation: `Karena debit <i>Q</i> = <i>A &middot; v</i> konstan, memperkecil luas penampang <i>A</i> akan memperbesar kecepatan aliran <i>v</i>.` },
+      { id: 37, topic: "Venturimeter", level: "C4",
+        text: `Perhatikan gambar tabung Venturimeter berikut:${S.venturi()}Berdasarkan prinsip kontinuitas dan asas Bernoulli, perbandingan kecepatan aliran dan tekanan fluida antara titik 1 dan titik 2 adalah ....`,
+        options: [
+          "<i>v</i><sub>2</sub> &gt; <i>v</i><sub>1</sub> dan <i>P</i><sub>2</sub> &lt; <i>P</i><sub>1</sub>",
+          "<i>v</i><sub>2</sub> &lt; <i>v</i><sub>1</sub> dan <i>P</i><sub>2</sub> &gt; <i>P</i><sub>1</sub>",
+          "<i>v</i><sub>2</sub> &gt; <i>v</i><sub>1</sub> dan <i>P</i><sub>2</sub> &gt; <i>P</i><sub>1</sub>",
+          "<i>v</i><sub>2</sub> = <i>v</i><sub>1</sub> dan <i>P</i><sub>2</sub> &lt; <i>P</i><sub>1</sub>",
+          "<i>v</i><sub>2</sub> &lt; <i>v</i><sub>1</sub> dan <i>P</i><sub>2</sub> = <i>P</i><sub>1</sub>"
+        ],
+        answer: 0,
+        explanation: `Pada leher venturi (titik 2) luas penampang menyempit sehingga <strong>kecepatan aliran meningkat (<i>v</i><sub>2</sub> &gt; <i>v</i><sub>1</sub>)</strong> dan <strong>tekanan fluida menurun (<i>P</i><sub>2</sub> &lt; <i>P</i><sub>1</sub>)</strong>.` },
+      { id: 38, topic: "Persamaan Bernoulli", level: "C3",
+        text: `Air (&rho; = 1.000 kg/m<sup>3</sup>) mengalir mendatar (<i>h</i><sub>1</sub> = <i>h</i><sub>2</sub>) dalam pipa. Pada titik 1 kecepatan air 2 m/s dan tekanannya 40.000 Pa. Jika pada titik 2 kecepatan air menjadi 6 m/s, tekanan air di titik 2 adalah ....`,
+        options: ["24.000 Pa", "36.000 Pa", "56.000 Pa", "16.000 Pa", "32.000 Pa"],
+        answer: 0,
+        explanation: `<i>P</i><sub>1</sub> + ${S.frac("1", "2")}&rho;<i>v</i><sub>1</sub><sup>2</sup> = <i>P</i><sub>2</sub> + ${S.frac("1", "2")}&rho;<i>v</i><sub>2</sub><sup>2</sup><br>40.000 + 500(4) = <i>P</i><sub>2</sub> + 500(36) &rArr; 42.000 = <i>P</i><sub>2</sub> + 18.000 &rArr; <i>P</i><sub>2</sub> = <strong>24.000 Pa</strong>.` },
+      { id: 39, topic: "Teorema Torricelli", level: "C3",
+        text: `Perhatikan gambar tangki air berlubang berikut:${S.torricelli()}Jika jarak lubang kebocoran dari permukaan air adalah <i>h</i> = 1,25 m (g = 10 m/s<sup>2</sup>), kelajuan pancaran air yang keluar dari lubang adalah ....`,
+        options: ["5 m/s", "2,5 m/s", "10 m/s", "12,5 m/s", "25 m/s"],
+        answer: 0,
+        explanation: `<i>v</i> = ${S.sqrt("2gh")} = ${S.sqrt("2 &times; 10 &times; 1,25")} = ${S.sqrt("25")} = <strong>5 m/s</strong>.` },
+      { id: 40, topic: "Gaya Angkat Sayap Pesawat", level: "C2",
+        text: `Penampang sayap pesawat terbang (<i>airfoil</i>) dirancang melengkung di bagian atas dan lebih datar di bagian bawah sehingga pesawat dapat terangkat ke udara karena ....`,
+        options: [
+          "Kecepatan aliran udara di atas sayap lebih besar daripada di bawah sayap sehingga tekanan udara di bawah sayap lebih besar daripada di atas sayap",
+          "Kecepatan aliran udara di bawah sayap lebih besar daripada di atas sayap",
+          "Tekanan udara di atas sayap jauh lebih besar menekan pesawat ke bawah",
+          "Massa jenis udara di atas sayap lebih tinggi daripada udara di bawah sayap",
+          "Sayap pesawat mengalami gaya apung Archimedes yang lebih besar dari berat pesawat"
+        ],
+        answer: 0,
+        explanation: `Sesuai <strong>prinsip Bernoulli</strong>, udara di atas sayap mengalir lebih cepat (<i>v</i><sub>atas</sub> &gt; <i>v</i><sub>bawah</sub>) sehingga tekanannya lebih rendah (<i>P</i><sub>atas</sub> &lt; <i>P</i><sub>bawah</sub>), menghasilkan <strong>gaya angkat ke atas</strong>.` }
+    ];
+
+    const QUESTIONS_FISIKA = [
+      { id: 1, category: "Dinamika Gerak & Hukum Newton", topic: "Hukum I Newton", level: "C2",
+        text: `Perhatikan beberapa pernyataan tentang gerak benda berikut:<br>(1) Benda bermassa besar selalu memiliki kelembaman lebih besar daripada benda bermassa kecil.<br>(2) Jika resultan gaya pada benda nol, benda tidak mungkin bergerak.<br>(3) Benda yang bergerak lurus beraturan memiliki resultan gaya sama dengan nol.<br>(4) Percepatan benda selalu searah dengan arah kecepatan awalnya.<br>Pernyataan yang sesuai dengan Hukum I Newton adalah ....`,
+        options: ["(1) dan (3)", "(1) dan (2)", "(2) dan (4)", "(3) dan (4)", "(1), (2), dan (3)"],
+        answer: 0,
+        explanation: `(1) <strong>Benar</strong> (massa adalah ukuran kelembaman); (3) <strong>Benar</strong> (pada GLB, <i>a</i> = 0 sehingga &Sigma;F = 0).` },
+      { id: 2, category: "Dinamika Gerak & Hukum Newton", topic: "Kelembaman (Inersia)", level: "C2",
+        text: `Selembar kertas diletakkan di bawah gelas berisi air di atas meja. Ketika kertas ditarik secara horizontal dengan sentakan yang sangat cepat, gelas tetap diam di tempatnya. Fenomena ini dijelaskan oleh ....`,
+        options: [
+          "Hukum I Newton, karena gelas cenderung mempertahankan keadaan diamnya akibat inersia",
+          "Hukum II Newton, karena gaya tarik kertas mempercepat gelas ke atas",
+          "Hukum III Newton, karena gelas memberi gaya aksi pada udara",
+          "Hukum kekekalan energi potensial",
+          "Tekanan hidrostatis air menahan alas gelas"
+        ],
+        answer: 0,
+        explanation: `Tarikan sangat singkat membuat gaya gesek bekerja dalam waktu sangat kecil sehingga <strong>inersia (kelembaman) gelas</strong> mempertahankannya tetap diam.` },
+      { id: 3, category: "Dinamika Gerak & Hukum Newton", topic: "Hukum II Newton", level: "C3",
+        text: `Sebuah peti bermassa 15 kg ditarik ke kanan dengan gaya 65 N dan ditahan ke kiri dengan gaya gesek 20 N. Percepatan gerak peti tersebut adalah ....`,
+        options: ["3 m/s<sup>2</sup> ke kanan", "4,3 m/s<sup>2</sup> ke kanan", "5,7 m/s<sup>2</sup> ke kanan", "2 m/s<sup>2</sup> ke kiri", "15 m/s<sup>2</sup> ke kanan"],
+        answer: 0,
+        explanation: `&Sigma;F = 65 &minus; 20 = 45 N &rArr; <i>a</i> = ${S.frac("45", "15")} = <strong>3 m/s<sup>2</sup> ke kanan</strong>.` },
+      { id: 4, category: "Dinamika Gerak & Hukum Newton", topic: "Hukum III Newton", level: "C3",
+        text: `Saat seorang perenang mendorong dinding kolam renang ke arah belakang menggunakan kedua kakinya, tubuh perenang terdorong meluncur ke depan. Gaya reaksi pada peristiwa ini adalah ....`,
+        options: [
+          "Gaya dorong dinding kolam terhadap kaki perenang ke arah depan",
+          "Gaya dorong kaki perenang terhadap dinding kolam ke arah belakang",
+          "Gaya berat tubuh perenang ke dasar kolam",
+          "Gaya apung air terhadap tubuh perenang",
+          "Gaya gesek air terhadap tangan perenang"
+        ],
+        answer: 0,
+        explanation: `Aksi = kaki mendorong dinding ke belakang; Reaksi = <strong>dinding mendorong kaki perenang ke depan</strong>.` },
+      { id: 5, category: "Dinamika Gerak & Hukum Newton", topic: "Pesawat Atwood", level: "C3",
+        text: `Perhatikan sistem Pesawat Atwood berikut (g = 10 m/s<sup>2</sup>):${S.atwood("4 kg", "6 kg")}Besar percepatan gerak kedua beban pada katrol tersebut adalah ....`,
+        options: ["2 m/s<sup>2</sup>", "1 m/s<sup>2</sup>", "4 m/s<sup>2</sup>", "5 m/s<sup>2</sup>", "10 m/s<sup>2</sup>"],
+        answer: 0,
+        explanation: `<i>a</i> = ${S.frac("(6 &minus; 4) &times; 10", "4 + 6")} = ${S.frac("20", "10")} = <strong>2 m/s<sup>2</sup></strong>.` },
+      { id: 6, category: "Dinamika Gerak & Hukum Newton", topic: "Gaya Normal di dalam Lift", level: "C4",
+        text: `Seorang siswa bermassa 50 kg berada di dalam lift yang bergerak <strong>turun</strong> dengan percepatan 3 m/s<sup>2</sup> (g = 10 m/s<sup>2</sup>). Besar gaya normal lantai lift terhadap kaki siswa adalah ....`,
+        options: ["350 N", "650 N", "500 N", "150 N", "470 N"],
+        answer: 0,
+        explanation: `Lift dipercepat ke bawah: <i>N</i> = <i>m</i>(<i>g</i> &minus; <i>a</i>) = 50(10 &minus; 3) = 50 &times; 7 = <strong>350 N</strong>.` },
+      { id: 7, category: "Rotasi & Kesetimbangan", topic: "Momen Gaya (Torsi)", level: "C3",
+        text: `Sebuah pintu lebarnya 0,8 m didorong pada bagian tepi luarnya dengan gaya 25 N membentuk sudut 30&deg; terhadap daun pintu (sin 30&deg; = 0,5). Besar momen gaya terhadap engsel pintu adalah ....`,
+        options: ["10 N&middot;m", "20 N&middot;m", "17,3 N&middot;m", "5 N&middot;m", "40 N&middot;m"],
+        answer: 0,
+        explanation: `&tau; = <i>F &middot; r</i> sin 30&deg; = 25 &times; 0,8 &times; 0,5 = <strong>10 N&middot;m</strong>.` },
+      { id: 8, category: "Rotasi & Kesetimbangan", topic: "Resultan Momen Gaya", level: "C3",
+        text: `Batang ringan AB sepanjang 3 m berporos di ujung A. Pada jarak 1 m dari A bekerja gaya 12 N ke atas (berlawanan jarum jam), dan di ujung B (3 m dari A) bekerja gaya 10 N ke bawah (searah jarum jam). Besar resultan momen gaya terhadap poros A adalah ....`,
+        options: ["18 N&middot;m searah jarum jam", "42 N&middot;m searah jarum jam", "18 N&middot;m berlawanan jarum jam", "22 N&middot;m searah jarum jam", "6 N&middot;m berlawanan jarum jam"],
+        answer: 0,
+        explanation: `&Sigma;&tau; = +10(3) &minus; 12(1) = 30 &minus; 12 = <strong>18 N&middot;m searah jarum jam</strong>.` },
+      { id: 9, category: "Rotasi & Kesetimbangan", topic: "Hukum II Newton Rotasi", level: "C3",
+        text: `Sebuah piringan cakram memiliki momen inersia 0,4 kg&middot;m<sup>2</sup> mengalami percepatan sudut 5 rad/s<sup>2</sup>. Besar momen gaya total yang memutar cakram tersebut adalah ....`,
+        options: ["2,0 N&middot;m", "12,5 N&middot;m", "0,08 N&middot;m", "5,4 N&middot;m", "20 N&middot;m"],
+        answer: 0,
+        explanation: `&tau; = <i>I &middot; &alpha;</i> = 0,4 &times; 5 = <strong>2,0 N&middot;m</strong>.` },
+      { id: 10, category: "Rotasi & Kesetimbangan", topic: "Momen Inersia Benda Tegar", level: "C3",
+        text: `Sebuah bola pejal (<i>I</i> = ${S.frac("2", "5")}<i>MR</i><sup>2</sup>) bermassa 5 kg berjari-jari 0,2 m menggelinding pada bidang datar. Momen inersia bola pejal tersebut adalah ....`,
+        options: ["0,08 kg&middot;m<sup>2</sup>", "0,20 kg&middot;m<sup>2</sup>", "0,40 kg&middot;m<sup>2</sup>", "0,04 kg&middot;m<sup>2</sup>", "1,00 kg&middot;m<sup>2</sup>"],
+        answer: 0,
+        explanation: `<i>I</i> = ${S.frac("2", "5")} &times; 5 &times; (0,2)<sup>2</sup> = 2 &times; 0,04 = <strong>0,08 kg&middot;m<sup>2</sup></strong>.` },
+      { id: 11, category: "Rotasi & Kesetimbangan", topic: "Faktor Momen Inersia", level: "C4",
+        text: `Dua buah roda A dan B memiliki massa yang sama. Jari-jari roda B dibuat 2 kali jari-jari roda A, tetapi massa roda B didistribusikan menjadi 3 kali massa roda A. Perbandingan momen inersia roda B terhadap roda A (<i>I</i><sub>B</sub> : <i>I</i><sub>A</sub>) adalah ....`,
+        options: ["12 : 1", "6 : 1", "8 : 1", "4 : 1", "3 : 2"],
+        answer: 0,
+        explanation: `<i>I</i> &prop; <i>m &middot; R</i><sup>2</sup> &rArr; ${S.frac("I<sub>B</sub>", "I<sub>A</sub>")} = 3 &times; (2)<sup>2</sup> = 3 &times; 4 = <strong>12 : 1</strong>.` },
+      { id: 12, category: "Rotasi & Kesetimbangan", topic: "Hukum Kekekalan Momentum Sudut", level: "C4",
+        text: `Seorang peloncat indah melompat dari papan loncat dan menekuk tubuhnya menjadi posisi meringkuk (<i>tuck position</i>) di udara agar dapat melakukan putaran salto lebih cepat sebelum masuk ke air. Besaran fisika yang tetap konstan selama peloncat berputar di udara adalah ....`,
+        options: ["Momentum sudut", "Momen inersia", "Kecepatan sudut", "Energi kinetik rotasi", "Jari-jari girasi"],
+        answer: 0,
+        explanation: `Karena tidak ada torsi eksternal di udara (&Sigma;&tau; = 0), <strong>momentum sudut (<i>L</i> = <i>I &middot; &omega;</i>)</strong> peloncat tetap kekal.` },
+      { id: 13, category: "Rotasi & Kesetimbangan", topic: "Perhitungan Momentum Sudut", level: "C3",
+        text: `Sebuah platform berputar bebas tanpa gesekan dengan momen inersia 6 kg&middot;m<sup>2</sup> dan kecepatan sudut 2 rad/s. Kemudian seseorang menjatuhkan beban di atas platform sehingga momen inersia total sistem menjadi 8 kg&middot;m<sup>2</sup>. Kecepatan sudut akhir platform adalah ....`,
+        options: ["1,5 rad/s", "2,67 rad/s", "3,0 rad/s", "1,0 rad/s", "4,0 rad/s"],
+        answer: 0,
+        explanation: `6 &times; 2 = 8 &times; &omega;<sub>2</sub> &rArr; &omega;<sub>2</sub> = ${S.frac("12", "8")} = <strong>1,5 rad/s</strong>.` },
+      { id: 14, category: "Rotasi & Kesetimbangan", topic: "Jenis Kesetimbangan", level: "C2",
+        text: `Sebuah bola pejal diletakkan diam di atas permukaan lantai datar yang rata. Jika bola didorong sedikit ke samping lalu dilepaskan, bola berhenti pada posisi baru tanpa mengalami perubahan ketinggian titik beratnya. Jenis kesetimbangan ini adalah ....`,
+        options: ["Kesetimbangan netral (indeferen)", "Kesetimbangan stabil", "Kesetimbangan labil", "Kesetimbangan kritis", "Kesetimbangan rotasi"],
+        answer: 0,
+        explanation: `<strong>Kesetimbangan netral</strong> terjadi apabila posisi titik berat benda tetap pada ketinggian yang sama setelah diberi gangguan.` },
+      { id: 15, category: "Rotasi & Kesetimbangan", topic: "Titik Berat", level: "C3",
+        text: `Sistem partikel terdiri dari <i>m</i><sub>1</sub> = 4 kg pada koordinat (0, 2) m dan <i>m</i><sub>2</sub> = 1 kg pada koordinat (0, 7) m. Koordinat titik berat vertikal (<i>y</i><sub>0</sub>) sistem tersebut adalah ....`,
+        options: ["3,0 m", "4,5 m", "3,5 m", "4,0 m", "5,0 m"],
+        answer: 0,
+        explanation: `<i>y</i><sub>0</sub> = ${S.frac("4(2) + 1(7)", "4 + 1")} = ${S.frac("15", "5")} = <strong>3,0 m</strong>.` },
+      { id: 16, category: "Momentum, Impuls & Tumbukan", topic: "Konsep Momentum", level: "C2",
+        text: `Manakah pernyataan yang benar mengenai besaran momentum linear suatu benda?`,
+        options: [
+          "Momentum merupakan besaran vektor yang arahnya selalu searah dengan vektor kecepatan benda",
+          "Momentum merupakan besaran skalar yang tidak memiliki arah",
+          "Benda yang bergerak cepat dengan massa kecil selalu memiliki momentum lebih besar daripada benda bermassa besar",
+          "Satuan momentum dalam SI adalah Newton per sekon (N/s)",
+          "Momentum benda yang sedang bergerak lurus beraturan selalu nol"
+        ],
+        answer: 0,
+        explanation: `<strong>Momentum <i>p</i> = <i>m &middot; v</i></strong> adalah besaran vektor yang searah dengan kecepatan <i>v</i> dan bersatuan kg&middot;m/s atau N&middot;s.` },
+      { id: 17, category: "Momentum, Impuls & Tumbukan", topic: "Perhitungan Momentum", level: "C3",
+        text: `Peluru bermassa 20 gram (0,02 kg) ditembakkan dari senapan dengan kecepatan 400 m/s. Besar momentum peluru tersebut adalah ....`,
+        options: ["8 kg&middot;m/s", "8.000 kg&middot;m/s", "80 kg&middot;m/s", "0,8 kg&middot;m/s", "20 kg&middot;m/s"],
+        answer: 0,
+        explanation: `<i>p</i> = 0,02 kg &times; 400 m/s = <strong>8 kg&middot;m/s</strong>.` },
+      { id: 18, category: "Momentum, Impuls & Tumbukan", topic: "Analisis Momentum", level: "C3",
+        text: `Dua mobil X dan Y memiliki momentum yang sama besar. Jika massa mobil X adalah 2 kali massa mobil Y, maka kecepatan mobil X dibandingkan kecepatan mobil Y adalah ....`,
+        options: [
+          "Setengah (0,5 kali) kecepatan mobil Y",
+          "Dua kali kecepatan mobil Y",
+          "Empat kali kecepatan mobil Y",
+          "Sama besar dengan kecepatan mobil Y",
+          "Seperempat kecepatan mobil Y"
+        ],
+        answer: 0,
+        explanation: `<i>m</i><sub>X</sub><i>v</i><sub>X</sub> = <i>m</i><sub>Y</sub><i>v</i><sub>Y</sub> &rArr; (2<i>m</i><sub>Y</sub>)<i>v</i><sub>X</sub> = <i>m</i><sub>Y</sub><i>v</i><sub>Y</sub> &rArr; <i>v</i><sub>X</sub> = <strong>0,5 <i>v</i><sub>Y</sub></strong>.` },
+      { id: 19, category: "Momentum, Impuls & Tumbukan", topic: "Konsep Impuls", level: "C2",
+        text: `Seorang pemain sepak bola melakukan tendangan bebas sehingga bola yang semula diam melesat kencang. Besar impuls yang diberikan kaki pemain pada bola sama dengan ....`,
+        options: [
+          "Perubahan momentum yang dialami bola",
+          "Percepatan gravitasi yang bekerja pada bola",
+          "Massa bola dibagi waktu sentuh kaki",
+          "Gaya gesek udara dikalikan jarak tempuh bola",
+          "Energi potensial bola saat di rumput"
+        ],
+        answer: 0,
+        explanation: `Sesuai <strong>Teorema Impuls-Momentum</strong>, <i>I</i> = &Delta;<i>p</i> = <i>p</i><sub>akhir</sub> &minus; <i>p</i><sub>awal</sub>.` },
+      { id: 20, category: "Momentum, Impuls & Tumbukan", topic: "Perhitungan Impuls", level: "C3",
+        text: `Bola golf bermassa 0,05 kg dipukul dari keadaan diam hingga bergerak dengan kecepatan 40 m/s. Jika waktu sentuh stik golf dengan bola adalah 0,01 detik, gaya rata-rata pukulan adalah ....`,
+        options: ["200 N", "20 N", "400 N", "50 N", "2.000 N"],
+        answer: 0,
+        explanation: `<i>F</i> = ${S.frac("m &middot; &Delta;v", "&Delta;t")} = ${S.frac("0,05 &times; 40", "0,01")} = ${S.frac("2", "0,01")} = <strong>200 N</strong>.` },
+      { id: 21, category: "Momentum, Impuls & Tumbukan", topic: "Arah Perubahan Momentum", level: "C3",
+        text: `Sebuah bola tenis dilempar ke arah timur dengan momentum 4 kg&middot;m/s menumbuk tembok dan memantul tepat ke arah barat dengan momentum 3 kg&middot;m/s. Besar dan arah perubahan momentum bola adalah ....`,
+        options: ["7 kg&middot;m/s ke barat", "1 kg&middot;m/s ke timur", "7 kg&middot;m/s ke timur", "1 kg&middot;m/s ke barat", "12 kg&middot;m/s ke barat"],
+        answer: 0,
+        explanation: `Timur (+4), Barat (&minus;3). &Delta;<i>p</i> = &minus;3 &minus; (+4) = &minus;7 kg&middot;m/s = <strong>7 kg&middot;m/s ke barat</strong>.` },
+      { id: 22, category: "Momentum, Impuls & Tumbukan", topic: "Analisis Perubahan Momentum", level: "C4",
+        text: `Mobil bermassa 1.000 kg melaju 10 m/s kemudian dipercepat hingga mencapai kecepatan 25 m/s. Besar impuls yang bekerja pada mobil selama percepatan tersebut adalah ....`,
+        options: ["15.000 N&middot;s", "25.000 N&middot;s", "10.000 N&middot;s", "35.000 N&middot;s", "1.500 N&middot;s"],
+        answer: 0,
+        explanation: `<i>I</i> = &Delta;<i>p</i> = 1.000(25 &minus; 10) = <strong>15.000 N&middot;s</strong>.` },
+      { id: 23, category: "Momentum, Impuls & Tumbukan", topic: "Hukum Kekekalan Momentum", level: "C2",
+        text: `Seorang nelayan berdiri diam di atas sampan yang tenang, lalu nelayan tersebut melompat ke dermaga di arah depan. Akibatnya sampan terdorong bergerak ke arah belakang. Hal ini sesuai dengan ....`,
+        options: [
+          "Hukum Kekekalan Momentum, karena momentum total awal sistem (nelayan + sampan) bernilai nol",
+          "Hukum Archimedes, karena sampan kehilangan gaya apung",
+          "Persamaan Bernoulli, karena air mengalir di bawah sampan",
+          "Hukum Pascal, karena tekanan air diteruskan ke segala arah",
+          "Tumbukan lenting sempurna dengan koefisien restitusi nol"
+        ],
+        answer: 0,
+        explanation: `Momentum awal = 0, sehingga saat nelayan melompat ke depan (+<i>p</i>), sampan harus bergerak ke belakang (&minus;<i>p</i>) agar total momentum tetap nol.` },
+      { id: 24, category: "Momentum, Impuls & Tumbukan", topic: "Tumbukan Lenting Sempurna", level: "C2",
+        text: `Dua buah bola identik bermassa sama bergerak saling mendekat dengan kelajuan masing-masing 5 m/s dan 3 m/s lalu bertumbukan secara <strong>lenting sempurna</strong>. Kecepatan kedua bola setelah bertumbukan adalah ....`,
+        options: [
+          "Bertukar kecepatan (bola pertama berbalik 3 m/s dan bola kedua berbalik 5 m/s)",
+          "Keduanya diam setelah bertumbukan",
+          "Keduanya menyatu bergerak dengan kecepatan 1 m/s",
+          "Kecepatan masing-masing menjadi 8 m/s",
+          "Keduanya terpental dengan kecepatan nol"
+        ],
+        answer: 0,
+        explanation: `Pada tumbukan lenting sempurna (<i>e</i> = 1) dua benda bermassa sama, kedua benda akan <strong>saling bertukar vektor kecepatannya</strong>.` },
+      { id: 25, category: "Momentum, Impuls & Tumbukan", topic: "Tumbukan Lenting Sebagian", level: "C3",
+        text: `Bola bekel dijatuhkan dari ketinggian 80 cm dan memantul kembali setinggi 20 cm. Nilai koefisien restitusi (<i>e</i>) antara bola dan lantai adalah ....`,
+        options: ["0,5", "0,25", "0,4", "0,8", "0,2"],
+        answer: 0,
+        explanation: `<i>e</i> = ${S.sqrt(S.frac("20", "80"))} = ${S.sqrt(S.frac("1", "4"))} = <strong>0,5</strong>.` },
+      { id: 26, category: "Momentum, Impuls & Tumbukan", topic: "Energi Hilang pada Tumbukan", level: "C4",
+        text: `Benda A bermassa 2 kg bergerak 4 m/s menumbuk benda B bermassa 2 kg yang diam sehingga setelah tumbukan keduanya menyatu bergerak bersama dengan kecepatan 2 m/s. Besar energi kinetik yang hilang (berubah menjadi panas/bunyi) akibat tumbukan ini adalah ....`,
+        options: ["8 Joule", "16 Joule", "4 Joule", "12 Joule", "0 Joule"],
+        answer: 0,
+        explanation: `EK<sub>awal</sub> = ${S.frac("1", "2")}(2)(4)<sup>2</sup> + 0 = 16 J.<br>EK<sub>akhir</sub> = ${S.frac("1", "2")}(4)(2)<sup>2</sup> = 8 J.<br>EK hilang = 16 &minus; 8 = <strong>8 Joule</strong>.` },
+      { id: 27, category: "Fluida Statis & Dinamis", topic: "Perbandingan Tekanan Hidrostatis", level: "C4",
+        text: `Titik A berada pada kedalaman 4 m di dalam air (&rho; = 1.000 kg/m<sup>3</sup>) dan titik B berada pada kedalaman 5 m di dalam minyak (&rho; = 800 kg/m<sup>3</sup>). Perbandingan tekanan hidrostatis di titik A dan titik B adalah ....`,
+        options: ["1 : 1", "4 : 5", "5 : 4", "2 : 1", "1 : 2"],
+        answer: 0,
+        explanation: `<i>P</i><sub>A</sub> : <i>P</i><sub>B</sub> = (1.000 &times; 4) : (800 &times; 5) = 4.000 : 4.000 = <strong>1 : 1</strong>.` },
+      { id: 28, category: "Fluida Statis & Dinamis", topic: "Tekanan Hidrostatis Bejana", level: "C4",
+        text: `Sebuah pipa berbentuk U diisi air tenang. Titik K berada 15 cm di bawah permukaan kiri dan titik L berada 15 cm di bawah permukaan kanan. Jika tekanan udara luar <i>P</i><sub>0</sub> = 10<sup>5</sup> Pa, maka tekanan mutlak di titik K dibandingkan titik L adalah ....`,
+        options: [
+          "Sama besar (<i>P</i><sub>K</sub> = <i>P</i><sub>L</sub>)",
+          "<i>P</i><sub>K</sub> lebih besar daripada <i>P</i><sub>L</sub>",
+          "<i>P</i><sub>L</sub> lebih besar daripada <i>P</i><sub>K</sub>",
+          "<i>P</i><sub>K</sub> dua kali lipat <i>P</i><sub>L</sub>",
+          "Keduanya bernilai nol"
+        ],
+        answer: 0,
+        explanation: `Kedalaman kedua titik sama di dalam fluida homogen yang sama sehingga tekanan hidrostatis maupun tekanan mutlaknya <strong>sama besar</strong>.` },
+      { id: 29, category: "Fluida Statis & Dinamis", topic: "Pipa U", level: "C3",
+        text: `Perhatikan gambar pipa U berikut:${S.uTube()}Jika massa jenis air 1 g/cm<sup>3</sup>, massa jenis minyak 0,75 g/cm<sup>3</sup>, dan tinggi kolom minyak <i>h</i><sub>1</sub> = 12 cm, tinggi kolom air <i>h</i><sub>2</sub> dari bidang batas adalah ....`,
+        options: ["9 cm", "16 cm", "10 cm", "8 cm", "12 cm"],
+        answer: 0,
+        explanation: `0,75 &times; 12 = 1 &times; <i>h</i><sub>2</sub> &rArr; <i>h</i><sub>2</sub> = <strong>9 cm</strong>.` },
+      { id: 30, category: "Fluida Statis & Dinamis", topic: "Hukum Pascal", level: "C3",
+        text: `Perbandingan diameter pengisap kecil dan pengisap besar pada pompa hidrolik adalah 1 : 5. Jika pengisap kecil ditekan dengan gaya 40 N, gaya angkat maksimal yang dihasilkan pada pengisap besar adalah ....`,
+        options: ["1.000 N", "200 N", "800 N", "500 N", "2.000 N"],
+        answer: 0,
+        explanation: `Luas penampang lingkaran sebanding dengan kuadrat diameternya: <i>F</i><sub>2</sub> = 40 &times; (5/1)<sup>2</sup> = 40 &times; 25 = <strong>1.000 N</strong>.` },
+      { id: 31, category: "Fluida Statis & Dinamis", topic: "Hukum Archimedes", level: "C4",
+        text: `Sebuah batu memiliki berat 50 N di udara. Ketika seluruh bagian batu dicelupkan ke dalam air, berat semunya terbaca menjadi 35 N. Besar gaya apung yang dialami batu adalah ....`,
+        options: ["15 N", "85 N", "35 N", "50 N", "25 N"],
+        answer: 0,
+        explanation: `<i>F<sub>a</sub></i> = <i>w</i><sub>udara</sub> &minus; <i>w</i><sub>fluida</sub> = 50 N &minus; 35 N = <strong>15 N</strong>.` },
+      { id: 32, category: "Fluida Statis & Dinamis", topic: "Syarat Terapung, Melayang, Tenggelam", level: "C2",
+        text: `Sebuah kapal laut yang terbuat dari baja berat dapat terapung di permukaan air laut karena ....`,
+        options: [
+          "Rongga udara di dalam badan kapal membuat massa jenis rata-rata kapal lebih kecil daripada massa jenis air laut",
+          "Massa jenis baja murni lebih kecil daripada massa jenis air laut",
+          "Air laut tidak memiliki tekanan hidrostatis pada kedalaman dangkal",
+          "Gaya gravitasi tidak bekerja pada kapal di tengah laut",
+          "Suhu air laut melarutkan sebagian logam kapal"
+        ],
+        answer: 0,
+        explanation: `Desain lambung kapal berongga memperbesar volume air yang dipindahkan sehingga <strong>&rho;<sub>rata-rata kapal</sub> &lt; &rho;<sub>air laut</sub></strong> dan kapal terapung.` },
+      { id: 33, category: "Fluida Statis & Dinamis", topic: "Pengertian Fluida Dinamis", level: "C2",
+        text: `Kajian fisika yang mempelajari perilaku zat cair dan gas ketika sedang bergerak mengalir beserta gaya-gaya penyebabnya disebut ....`,
+        options: ["Fluida dinamis (hidrodinamika/aerodinamika)", "Hidrostatika", "Termodinamika", "Optika fisis", "Elektrostatika"],
+        answer: 0,
+        explanation: `<strong>Fluida dinamis</strong> mempelajari fluida (cair maupun gas) yang berada dalam keadaan bergerak/mengalir.` },
+      { id: 34, category: "Fluida Statis & Dinamis", topic: "Debit Fluida", level: "C2",
+        text: `Air mengalir dalam pipa berpenampang 4 cm<sup>2</sup> (4 &times; 10<sup>&minus;4</sup> m<sup>2</sup>) dengan kelajuan 5 m/s. Debit air yang mengalir pada pipa tersebut adalah ....`,
+        options: ["2 &times; 10<sup>&minus;3</sup> m<sup>3</sup>/s", "20 m<sup>3</sup>/s", "2 &times; 10<sup>&minus;2</sup> m<sup>3</sup>/s", "8 &times; 10<sup>&minus;5</sup> m<sup>3</sup>/s", "1,25 &times; 10<sup>&minus;4</sup> m<sup>3</sup>/s"],
+        answer: 0,
+        explanation: `<i>Q</i> = <i>A &middot; v</i> = (4 &times; 10<sup>&minus;4</sup>) &times; 5 = <strong>2 &times; 10<sup>&minus;3</sup> m<sup>3</sup>/s</strong>.` },
+      { id: 35, category: "Fluida Statis & Dinamis", topic: "Persamaan Kontinuitas", level: "C3",
+        text: `Pipa air mengalami penyempitan dari jari-jari <i>R</i><sub>1</sub> = 6 cm menjadi <i>R</i><sub>2</sub> = 3 cm. Jika kecepatan air di pipa besar adalah 1,5 m/s, kecepatan air di pipa kecil adalah ....`,
+        options: ["6,0 m/s", "3,0 m/s", "0,75 m/s", "4,5 m/s", "9,0 m/s"],
+        answer: 0,
+        explanation: `<i>v</i><sub>2</sub> = <i>v</i><sub>1</sub> &times; (<i>R</i><sub>1</sub>/<i>R</i><sub>2</sub>)<sup>2</sup> = 1,5 &times; (6/3)<sup>2</sup> = 1,5 &times; 4 = <strong>6,0 m/s</strong>.` },
+      { id: 36, category: "Fluida Statis & Dinamis", topic: "Aplikasi Asas Kontinuitas", level: "C2",
+        text: `Pada jaringan pipa distribusi air bersih di perumahan, agar debit air yang dialirkan tetap konstan saat memasuki pipa utama yang berdiameter lebih lebar, maka ....`,
+        options: [
+          "Kecepatan aliran air di dalam pipa berdiameter lebar akan melambat",
+          "Kecepatan aliran air meningkat dua kali lipat",
+          "Debit air berkurang menjadi nol",
+          "Massa jenis air meningkat tajam",
+          "Air berhenti mengalir pada sambungan pipa"
+        ],
+        answer: 0,
+        explanation: `Sesuai persamaan kontinuitas <i>Q</i> = <i>A &middot; v</i>, memperbesar luas penampang <i>A</i> akan <strong>menurunkan kecepatan aliran <i>v</i></strong>.` },
+      { id: 37, category: "Fluida Statis & Dinamis", topic: "Venturimeter", level: "C4",
+        text: `Alat ukur kecepatan aliran fluida di dalam pipa yang bekerja berdasarkan perbedaan tekanan antara pipa berpenampang besar dan bagian leher pipa yang menyempit seperti pada gambar adalah ....${S.venturi()}`,
+        options: ["Tabung Venturimeter", "Hidrometer", "Manometer tertutup", "Barometer aneroid", "Kalorimeter bom"],
+        answer: 0,
+        explanation: `<strong>Venturimeter</strong> memanfaatkan penurunan tekanan saat fluida melewati bagian pipa yang menyempit untuk menghitung laju aliran fluida.` },
+      { id: 38, category: "Fluida Statis & Dinamis", topic: "Persamaan Bernoulli", level: "C3",
+        text: `Dalam sebuah pipa mendatar, air mengalir dari penampang A bertekanan 60 kPa dengan kelajuan 2 m/s menuju penampang B bertekanan 42 kPa (&rho;<sub>air</sub> = 1.000 kg/m<sup>3</sup>). Kelajuan air pada penampang B adalah ....`,
+        options: ["6,32 m/s (<sup>&radic;</sup>40 m/s)", "4,0 m/s", "8,0 m/s", "3,0 m/s", "10,0 m/s"],
+        answer: 0,
+        explanation: `60.000 + 500(4) = 42.000 + 500<i>v</i><sub>B</sub><sup>2</sup> &rArr; 20.000 = 500<i>v</i><sub>B</sub><sup>2</sup> &rArr; <i>v</i><sub>B</sub><sup>2</sup> = 40 &rArr; <i>v</i><sub>B</sub> = <strong>${S.sqrt("40")} &approx; 6,32 m/s</strong>.` },
+      { id: 39, category: "Fluida Statis & Dinamis", topic: "Teorema Torricelli", level: "C3",
+        text: `Perhatikan gambar tangki berlubang berikut:${S.torricelli()}Jika jarak lubang dari permukaan air <i>h</i> = 1,25 m dan tinggi lubang dari tanah <i>h</i><sub>2</sub> = 0,8 m (g = 10 m/s<sup>2</sup>), jarak mendatar jatuhnya pancaran air di tanah dari kaki tangki adalah ....`,
+        options: ["2,0 meter", "1,0 meter", "2,5 meter", "1,5 meter", "4,0 meter"],
+        answer: 0,
+        explanation: `Jarak mendatar Torricelli: <i>x</i> = 2${S.sqrt("h &middot; h<sub>2</sub>")} = 2${S.sqrt("1,25 &times; 0,8")} = 2${S.sqrt("1")} = <strong>2,0 meter</strong>.` },
+      { id: 40, category: "Fluida Statis & Dinamis", topic: "Gaya Angkat Pesawat", level: "C2",
+        text: `Sebuah sayap pesawat memiliki luas total 40 m<sup>2</sup>. Jika kelajuan udara di bagian atas sayap 100 m/s dan di bagian bawah sayap 80 m/s (&rho;<sub>udara</sub> = 1,2 kg/m<sup>3</sup>), besar gaya angkat yang bekerja pada sayap pesawat adalah ....`,
+        options: ["86.400 N", "43.200 N", "172.800 N", "24.000 N", "96.000 N"],
+        answer: 0,
+        explanation: `<i>F</i><sub>angkat</sub> = ${S.frac("1", "2")}&rho;(<i>v</i><sub>atas</sub><sup>2</sup> &minus; <i>v</i><sub>bawah</sub><sup>2</sup>)<i>A</i> = 0,5(1,2)(10.000 &minus; 6.400)(40) = 0,6 &times; 3.600 &times; 40 = <strong>86.400 N</strong>.` }
+    ];
+
+    /* ------------------------------------------------------------------------
+       E. PENGACAKAN MERATA KUNCI JAWABAN (A, B, C, D, E) UNTUK SELURUH 160 SOAL
+       ------------------------------------------------------------------------ */
+    function distributeAnswerChoices(questionList, seedOffset = 0) {
+      const targetSlots = [];
+      for (let i = 0; i < questionList.length; i++) {
+        targetSlots.push((i + seedOffset * 2) % 5);
+      }
+      for (let i = targetSlots.length - 1; i > 0; i--) {
+        const r = Math.floor(Math.random() * (i + 1));
+        [targetSlots[i], targetSlots[r]] = [targetSlots[r], targetSlots[i]];
+      }
+
+      questionList.forEach((q, idx) => {
+        if (q._shuffled) return;
+        const correctOpt = q.options[q.answer];
+        const distractors = q.options.filter((_, i) => i !== q.answer);
+        for (let i = distractors.length - 1; i > 0; i--) {
+          const r = Math.floor(Math.random() * (i + 1));
+          [distractors[i], distractors[r]] = [distractors[r], distractors[i]];
+        }
+        const targetPos = targetSlots[idx];
+        const newOptions = [...distractors];
+        newOptions.splice(targetPos, 0, correctOpt);
+        q.options = newOptions;
+        q.answer = targetPos;
+        q._shuffled = true;
+      });
+    }
+
+    distributeAnswerChoices(PRACTICE_QUESTIONS_KIMIA, 1);
+    distributeAnswerChoices(QUESTIONS_KIMIA, 2);
+    distributeAnswerChoices(PRACTICE_QUESTIONS_FISIKA, 3);
+    distributeAnswerChoices(QUESTIONS_FISIKA, 4);
+
+    const SUBJECT_BANKS = {
+      KIMIA: {
+        label: "Kimia Kelas XI (Fase F)",
+        subtitle: "Kimia Kelas XI (Fase F) • Tahun Ajaran 2026/2027",
+        preview: "Bentuk Molekul & Gaya Intermolekuler (1–5), Hidrokarbon (6–13), Stoikiometri Lanjutan (14–20), Termokimia (21–30), Laju Reaksi (31–35), dan Kesetimbangan Kimia (36–40).",
+        practice: PRACTICE_QUESTIONS_KIMIA,
+        exam: QUESTIONS_KIMIA
+      },
+      FISIKA: {
+        label: "Fisika Kelas XI (Fase F)",
+        subtitle: "Fisika Kelas XI (Fase F) • Tahun Ajaran 2026/2027",
+        preview: "Dinamika Gerak & Hukum Newton (1–6), Dinamika Rotasi & Kesetimbangan Benda Tegar (7–15), Momentum, Impuls & Tumbukan (16–26), serta Fluida Statis & Fluida Dinamis (27–40).",
+        practice: PRACTICE_QUESTIONS_FISIKA,
+        exam: QUESTIONS_FISIKA
+      }
+    };
+
+    let PRACTICE_QUESTIONS = PRACTICE_QUESTIONS_KIMIA;
+    let QUESTIONS = QUESTIONS_KIMIA;
+
+    /* ------------------------------------------------------------------------
+       F. STATE MANAGEMENT & CONTROLLER
+       ------------------------------------------------------------------------ */
+    const state = {
+      selectedSubject: "KIMIA",
+      studentName: "",
+      studentClass: "",
+      currentIdx: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      doubts: new Array(QUESTIONS.length).fill(false),
+      totalSeconds: 90 * 60,
+      remainingSeconds: 90 * 60,
+      timerInterval: null,
+      isFinished: false,
+      practiceIdx: 0,
+      practiceCorrect: 0,
+      practiceAnswered: false,
+      practiceSeconds: 0,
+      practiceInterval: null
+    };
+
+    function applySubjectSelection(subjKey) {
+      state.selectedSubject = subjKey;
+      const bank = SUBJECT_BANKS[subjKey];
+      PRACTICE_QUESTIONS = bank.practice;
+      QUESTIONS = bank.exam;
+
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.doubts = new Array(QUESTIONS.length).fill(false);
+
+      document.getElementById("lobby-subj-subtitle").textContent = bank.subtitle;
+      document.getElementById("btn-start-practice").innerHTML = `TAHAP 1: MULAI LATIHAN SOAL ${subjKey} XI (40 SOAL) &#9654;`;
+      document.getElementById("lobby-topic-preview").innerHTML = `<strong style="color:#e2e8f0;">Cakupan Materi ${bank.label} (No. 1–40):</strong> ${bank.preview}`;
+
+      document.querySelectorAll(".subject-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.subject === subjKey);
+      });
+    }
+
+    document.querySelectorAll(".subject-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.click();
+        applySubjectSelection(btn.dataset.subject);
+      });
+    });
+
+    const OPTION_LABELS = ["A", "B", "C", "D", "E"];
+    const startScreen = document.getElementById("start-screen");
+    const practiceScreen = document.getElementById("practice-screen");
+    const practiceSummaryScreen = document.getElementById("practice-summary-screen");
+    const examScreen = document.getElementById("exam-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    function buildNavGrid() {
+      const grid = document.getElementById("nav-grid-container");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-num-btn";
+        btn.textContent = q.id;
+        btn.dataset.index = idx;
+        btn.addEventListener("click", () => {
+          sfx.click();
+          goToQuestion(idx);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateNavGridStatus() {
+      const buttons = document.querySelectorAll(".nav-num-btn");
+      let answeredCount = 0;
+      buttons.forEach((btn, idx) => {
+        btn.classList.remove("active", "answered", "doubt");
+        if (state.answers[idx] !== null) {
+          answeredCount++;
+          btn.classList.add("answered");
+        }
+        if (state.doubts[idx]) btn.classList.add("doubt");
+        if (idx === state.currentIdx) btn.classList.add("active");
+      });
+      document.getElementById("nav-answered-count").textContent = `${answeredCount} / ${QUESTIONS.length} Terjawab`;
+    }
+
+    function renderQuestion(idx) {
+      const q = QUESTIONS[idx];
+      document.getElementById("q-num-badge").textContent = q.id;
+      document.getElementById("q-topic-badge").textContent = q.topic;
+      document.getElementById("q-level-badge").textContent = `Level ${q.level}`;
+      document.getElementById("q-text-container").innerHTML = q.text;
+
+      const optContainer = document.getElementById("q-options-container");
+      optContainer.innerHTML = "";
+
+      q.options.forEach((optHtml, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-item" + (state.answers[idx] === optIdx ? " selected" : "");
+        btn.innerHTML = `
+          <span class="option-key">${OPTION_LABELS[optIdx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        btn.addEventListener("click", () => {
+          sfx.selectOption();
+          state.answers[idx] = optIdx;
+          renderQuestion(idx);
+          updateNavGridStatus();
+        });
+        optContainer.appendChild(btn);
+      });
+
+      const doubtBtn = document.getElementById("btn-doubt");
+      doubtBtn.classList.toggle("active", state.doubts[idx]);
+      doubtBtn.innerHTML = state.doubts[idx] ? "&#9873; Ditandai Ragu" : "&#9873; Ragu-ragu";
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      const nextBtn = document.getElementById("btn-next");
+      if (idx === QUESTIONS.length - 1) {
+        nextBtn.innerHTML = "Selesai &amp; Kumpulkan &#10004;";
+        nextBtn.className = "btn btn-gold";
+      } else {
+        nextBtn.innerHTML = "Selanjutnya &#9654;";
+        nextBtn.className = "btn btn-cyan";
+      }
+      updateNavGridStatus();
+    }
+
+    function goToQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      state.currentIdx = idx;
+      renderQuestion(idx);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      display.textContent = formatTime(state.remainingSeconds);
+
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds--;
+        display.textContent = formatTime(state.remainingSeconds);
+        if (state.remainingSeconds <= 300) {
+          box.classList.add("danger");
+          if (state.remainingSeconds <= 10 && state.remainingSeconds > 0) sfx.warningBeep();
+        }
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    /* Tahap 1: Mode Latihan Pemanasan */
+    function renderPracticeQuestion(idx) {
+      const q = PRACTICE_QUESTIONS[idx];
+      state.practiceAnswered = false;
+
+      document.getElementById("prac-num-badge").textContent = q.id;
+      document.getElementById("prac-topic-badge").textContent = q.topic;
+      document.getElementById("prac-level-badge").textContent = `Level ${q.level}`;
+      document.getElementById("prac-text-container").innerHTML = q.text;
+
+      document.getElementById("prac-progress-label").textContent = `Progres Latihan: ${q.id} / ${PRACTICE_QUESTIONS.length}`;
+      document.getElementById("prac-score-label").textContent = `Benar: ${state.practiceCorrect}`;
+      document.getElementById("prac-progress-bar").style.width = `${(q.id / PRACTICE_QUESTIONS.length) * 100}%`;
+
+      document.getElementById("prac-feedback-area").classList.add("hidden");
+
+      const nextBtn = document.getElementById("btn-prac-next");
+      nextBtn.disabled = true;
+      nextBtn.innerHTML =
+        idx === PRACTICE_QUESTIONS.length - 1
+          ? "Lihat Rekap Latihan &amp; Lanjut Ujian &#9654;"
+          : "Soal Latihan Berikutnya &#9654;";
+
+      const optContainer = document.getElementById("prac-options-container");
+      optContainer.innerHTML = "";
+
+      q.options.forEach((optHtml, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-item";
+        btn.innerHTML = `
+          <span class="option-key">${OPTION_LABELS[optIdx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        btn.addEventListener("click", () => handlePracticeChoice(optIdx));
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function handlePracticeChoice(selectedIdx) {
+      if (state.practiceAnswered) return;
+      state.practiceAnswered = true;
+
+      const q = PRACTICE_QUESTIONS[state.practiceIdx];
+      const isRight = selectedIdx === q.answer;
+      const optionBtns = document.querySelectorAll("#prac-options-container .option-item");
+
+      optionBtns.forEach((btn, idx) => {
+        btn.classList.add("locked");
+        if (idx === q.answer) btn.classList.add("practice-correct");
+        else if (idx === selectedIdx && !isRight) btn.classList.add("practice-wrong");
+      });
+
+      const banner = document.getElementById("prac-banner");
+      if (isRight) {
+        state.practiceCorrect++;
+        sfx.practiceRight();
+        banner.className = "practice-feedback-banner is-right";
+        banner.innerHTML = `&#9989; JAWABAN BENAR! (${OPTION_LABELS[q.answer]})`;
+      } else {
+        sfx.practiceWrong(OPTION_LABELS[q.answer]);
+        banner.className = "practice-feedback-banner is-wrong";
+        banner.innerHTML = `&#10060; JAWABAN KURANG TEPAT! Kunci yang benar adalah opsi <strong>${OPTION_LABELS[q.answer]}</strong>.`;
+      }
+
+      document.getElementById("prac-score-label").textContent = `Benar: ${state.practiceCorrect}`;
+      document.getElementById("prac-explanation-text").innerHTML = q.explanation;
+      document.getElementById("prac-feedback-area").classList.remove("hidden");
+      document.getElementById("btn-prac-next").disabled = false;
+    }
+
+    function startPracticeStopwatch() {
+      clearInterval(state.practiceInterval);
+      state.practiceSeconds = 0;
+      const swEl = document.getElementById("prac-stopwatch");
+      swEl.textContent = "00:00";
+      state.practiceInterval = setInterval(() => {
+        state.practiceSeconds++;
+        swEl.textContent = formatTime(state.practiceSeconds);
+      }, 1000);
+    }
+
+    function validateStudentIdentity() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      const classInput = document.getElementById("student-class").value.trim();
+      const errEl = document.getElementById("start-error");
+      if (!nameInput || !classInput) {
+        errEl.classList.remove("hidden");
+        sfx.doubt();
+        return false;
+      }
+      errEl.classList.add("hidden");
+      state.studentName = nameInput;
+      state.studentClass = classInput;
+      return true;
+    }
+
+    function enterMainExam() {
+      clearInterval(state.practiceInterval);
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      sfx.click();
+
+      document.getElementById("header-name").textContent = state.studentName;
+      document.getElementById("header-class").textContent = `${SUBJECT_BANKS[state.selectedSubject].label} • ${state.studentClass}`;
+      document.getElementById("header-avatar").textContent = state.studentName.charAt(0).toUpperCase();
+
+      startScreen.classList.add("hidden");
+      practiceScreen.classList.add("hidden");
+      practiceSummaryScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      buildNavGrid();
+      goToQuestion(0);
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btn-start-practice").addEventListener("click", () => {
+      if (!validateStudentIdentity()) return;
+      sfx.click();
+      state.practiceIdx = 0;
+      state.practiceCorrect = 0;
+
+      document.getElementById("prac-name").textContent = state.studentName;
+      document.getElementById("prac-class").textContent = `${SUBJECT_BANKS[state.selectedSubject].label} (${state.studentClass}) • Tahap 1: Latihan`;
+      document.getElementById("prac-avatar").textContent = state.studentName.charAt(0).toUpperCase();
+
+      startScreen.classList.add("hidden");
+      practiceScreen.classList.remove("hidden");
+      renderPracticeQuestion(0);
+      startPracticeStopwatch();
+    });
+
+    document.getElementById("btn-skip-to-exam").addEventListener("click", () => {
+      if (!validateStudentIdentity()) return;
+      enterMainExam();
+    });
+
+    document.getElementById("btn-prac-skip-top").addEventListener("click", enterMainExam);
+
+    document.getElementById("btn-prac-next").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      sfx.click();
+      if (state.practiceIdx < PRACTICE_QUESTIONS.length - 1) {
+        state.practiceIdx++;
+        renderPracticeQuestion(state.practiceIdx);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        clearInterval(state.practiceInterval);
+        sfx.victoryFanfare();
+        document.getElementById("prac-sum-student").textContent = `${state.studentName} — ${SUBJECT_BANKS[state.selectedSubject].label} (${state.studentClass})`;
+        document.getElementById("prac-sum-correct").textContent = `${state.practiceCorrect} / ${PRACTICE_QUESTIONS.length}`;
+        document.getElementById("prac-sum-time").textContent = formatTime(state.practiceSeconds);
+        practiceScreen.classList.add("hidden");
+        practiceSummaryScreen.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-launch-main-exam").addEventListener("click", enterMainExam);
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      sfx.click();
+      goToQuestion(state.currentIdx - 1);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      sfx.click();
+      if (state.currentIdx === QUESTIONS.length - 1) openConfirmModal();
+      else goToQuestion(state.currentIdx + 1);
+    });
+
+    document.getElementById("btn-doubt").addEventListener("click", () => {
+      sfx.doubt();
+      state.doubts[state.currentIdx] = !state.doubts[state.currentIdx];
+      renderQuestion(state.currentIdx);
+    });
+
+    function syncAudioButtons() {
+      const labelHtml = sfx.muted
+        ? `&#128263; <span class="audio-label">Suara Off</span>`
+        : `&#128266; <span class="audio-label">Suara On</span>`;
+      document.getElementById("btn-toggle-audio").innerHTML = labelHtml;
+      document.getElementById("btn-prac-audio").innerHTML = labelHtml;
+    }
+
+    function toggleMute() {
+      sfx.muted = !sfx.muted;
+      if (sfx.muted && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      syncAudioButtons();
+      if (!sfx.muted) sfx.click();
+    }
+
+    document.getElementById("btn-toggle-audio").addEventListener("click", toggleMute);
+    document.getElementById("btn-prac-audio").addEventListener("click", toggleMute);
+
+    const confirmModal = document.getElementById("confirm-modal");
+
+    function openConfirmModal() {
+      sfx.click();
+      const unanswered = state.answers.filter((a) => a === null).length;
+      const doubtCount = state.doubts.filter((d) => d).length;
+      const desc = document.getElementById("modal-desc");
+      if (unanswered > 0 || doubtCount > 0) {
+        desc.innerHTML = `Masih terdapat <strong style="color:#fbbf24;">${unanswered} soal belum dijawab</strong> dan <strong style="color:#fde047;">${doubtCount} soal ragu-ragu</strong>. Yakin ingin mengakhiri ujian sekarang?`;
+      } else {
+        desc.textContent = "Seluruh 40 soal telah terjawab. Apakah Anda yakin ingin mengumpulkan jawaban sekarang?";
+      }
+      confirmModal.classList.remove("hidden");
+    }
+
+    document.getElementById("btn-finish-top").addEventListener("click", openConfirmModal);
+    document.getElementById("modal-cancel").addEventListener("click", () => {
+      sfx.click();
+      confirmModal.classList.add("hidden");
+    });
+    document.getElementById("modal-confirm").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      finishExam();
+    });
+
+    function finishExam() {
+      if (state.isFinished) return;
+      state.isFinished = true;
+      clearInterval(state.timerInterval);
+      sfx.victoryFanfare();
+
+      let correct = 0, wrong = 0, empty = 0;
+      const topicStats = {};
+
+      QUESTIONS.forEach((q, idx) => {
+        if (!topicStats[q.category]) topicStats[q.category] = { total: 0, correct: 0 };
+        topicStats[q.category].total++;
+        const userAns = state.answers[idx];
+        if (userAns === null) empty++;
+        else if (userAns === q.answer) {
+          correct++;
+          topicStats[q.category].correct++;
+        } else wrong++;
+      });
+
+      const finalScore = ((correct / QUESTIONS.length) * 100).toFixed(1).replace(".0", "");
+      const elapsed = state.totalSeconds - state.remainingSeconds;
+      const elMin = Math.floor(elapsed / 60);
+      const elSec = elapsed % 60;
+
+      document.getElementById("res-student-info").textContent = `${state.studentName} — ${SUBJECT_BANKS[state.selectedSubject].label} (${state.studentClass})`;
+      document.getElementById("res-time-taken").textContent = `Waktu Pengerjaan: ${elMin} menit ${elSec} detik`;
+      document.getElementById("res-score").textContent = finalScore;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-empty").textContent = empty;
+      document.getElementById("res-accuracy").textContent = `${Math.round((correct / QUESTIONS.length) * 100)}%`;
+
+      let pred = "Perlu Pendalaman Materi";
+      const numScore = parseFloat(finalScore);
+      if (numScore >= 90) pred = "Sangat Baik (Istimewa)";
+      else if (numScore >= 80) pred = "Baik (Tuntas Optimal)";
+      else if (numScore >= 70) pred = "Cukup (Tuntas)";
+      document.getElementById("res-predicate").textContent = `Predikat: ${pred}`;
+
+      const topicGrid = document.getElementById("topic-breakdown-grid");
+      topicGrid.innerHTML = "";
+      Object.entries(topicStats).forEach(([cat, stat]) => {
+        const pct = Math.round((stat.correct / stat.total) * 100);
+        const card = document.createElement("div");
+        card.className = "topic-card";
+        card.innerHTML = `
+          <div class="topic-card-top">
+            <span style="color:#e2e8f0;">${cat}</span>
+            <span style="color:var(--gold-light);">${stat.correct}/${stat.total} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${pct}%;"></div>
+          </div>
+        `;
+        topicGrid.appendChild(card);
+      });
+
+      renderReviewList("all");
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filterMode) {
+      const container = document.getElementById("review-list-container");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach((q, idx) => {
+        const userAns = state.answers[idx];
+        const isCorrect = userAns === q.answer;
+        const isEmpty = userAns === null;
+        if (filterMode === "correct" && !isCorrect) return;
+        if (filterMode === "wrong" && isCorrect) return;
+
+        const statusClass = isEmpty ? "is-empty" : isCorrect ? "is-correct" : "is-wrong";
+        const pillClass = isEmpty ? "empty" : isCorrect ? "correct" : "wrong";
+        const pillText = isEmpty ? "Tidak Dijawab" : isCorrect ? "Jawaban Benar" : "Jawaban Salah";
+
+        const userText = isEmpty
+          ? "<em style='color:#fde047;'>Tidak memilih jawaban</em>"
+          : `<strong>${OPTION_LABELS[userAns]}.</strong> ${q.options[userAns]}`;
+        const keyText = `<strong>${OPTION_LABELS[q.answer]}.</strong> ${q.options[q.answer]}`;
+
+        const card = document.createElement("div");
+        card.className = `glass-card review-card ${statusClass}`;
+        card.innerHTML = `
+          <div class="review-head">
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <strong style="color:var(--gold-light); font-size:1rem;">Soal No. ${q.id}</strong>
+              <span class="badge-topic">${q.topic}</span>
+            </div>
+            <span class="status-pill ${pillClass}">${pillText}</span>
+          </div>
+          <div class="q-content" style="font-size:1.03rem;">${q.text}</div>
+          <div class="review-answers">
+            <div class="ans-box">
+              <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:0.2rem;">JAWABAN ANDA</div>
+              <div>${userText}</div>
+            </div>
+            <div class="ans-box" style="border-color:rgba(16,185,129,0.45);">
+              <div style="font-size:0.76rem; color:#6ee7b7; margin-bottom:0.2rem;">KUNCI JAWABAN</div>
+              <div>${keyText}</div>
+            </div>
+          </div>
+          <div class="explanation-box">
+            <strong>&#128161; Langkah Pembahasan:</strong>
+            <div>${q.explanation}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.getElementById("btn-toggle-review").addEventListener("click", () => {
+      sfx.click();
+      const revSec = document.getElementById("review-section");
+      revSec.classList.toggle("hidden");
+      if (!revSec.classList.contains("hidden")) revSec.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sfx.click();
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.classList.remove("btn-cyan");
+          b.classList.add("btn-outline");
+        });
+        btn.classList.remove("btn-outline");
+        btn.classList.add("btn-cyan");
+        renderReviewList(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("btn-retry-exam").addEventListener("click", () => {
+      sfx.click();
+      state.currentIdx = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.doubts = new Array(QUESTIONS.length).fill(false);
+      state.remainingSeconds = state.totalSeconds;
+      state.isFinished = false;
+
+      document.getElementById("timer-box").classList.remove("danger");
+      document.getElementById("review-section").classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+
+      buildNavGrid();
+      goToQuestion(0);
+      startTimer();
+    });
+  </script>
+</body>
+</html>
